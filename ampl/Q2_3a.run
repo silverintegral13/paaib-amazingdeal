@@ -1,0 +1,42 @@
+reset;
+model Q2_3a.mod;
+data AmazingDeal.dat;
+option solver gurobi;
+option gurobi_options 'mipgap=0';
+option solver_msg 0;
+
+solve > Q2_3a_output.txt;
+
+param Same_Day_Cities{t in TIERS} := card({i in MEMBERS[t]: sum{j in I} S[i,j]*x[j].val >= 0.5});
+param Same_Day_All := card({i in I: sum{j in I} S[i,j]*x[j].val >= 0.5});
+param Same_Day_Demand := 100 * (sum{i in I: sum{j in I} S[i,j]*x[j].val >= 0.5} MP[i]) / (sum{i in I} MP[i]);
+param Next_Day_All := card({i in I: sum{j in I} N[i,j]*x[j].val >= 0.5});
+
+print "" > Q2_3a_output.txt;
+print "Case question 3(a): minimum number of FFCs" > Q2_3a_output.txt;
+display solve_result, Num_FFC > Q2_3a_output.txt;
+display R_NDD, R_SDD > Q2_3a_output.txt;
+
+print "Tier, cities, needed for same day, cities with same day in this plan" > Q2_3a_output.txt;
+printf {t in TIERS} "%-8s %4d %4d %4d\n", t, card(MEMBERS[t]), NEED[t], Same_Day_Cities[t] > Q2_3a_output.txt;
+printf "\nCities with next day delivery: %d of %d\n", Next_Day_All, NC > Q2_3a_output.txt;
+printf "Cities with same day delivery (any tier): %d\n", Same_Day_All > Q2_3a_output.txt;
+printf "Share of demand potential with same day delivery: %.1f%%\n\n", Same_Day_Demand > Q2_3a_output.txt;
+
+print "FFC locations" > Q2_3a_output.txt;
+printf {j in I: x[j] > 0.5} "%4d  %-45s %s\n", j, NAME[j], TIER[j] > Q2_3a_output.txt;
+
+print "" > Q2_3a_output.txt;
+print "Cities that must get same day delivery (top cities of each tier)" > Q2_3a_output.txt;
+printf {i in MUST} "%4d  %-45s %s\n", i, NAME[i], TIER[i] > Q2_3a_output.txt;
+close Q2_3a_output.txt;
+
+# same results as csv files, used by the Python charts
+printf "question,ffc,ndd_cities,sdd_cities,sdd_demand_pct\n3a,%d,%d,%d,%.4f\n", Num_FFC, Next_Day_All, Same_Day_All, Same_Day_Demand > csv/summary_3a.csv;
+printf "tier,cities,share,needed,covered\n" > csv/tiers_3a.csv;
+printf {t in TIERS} "%s,%d,%g,%d,%d\n", t, card(MEMBERS[t]), SHARE[t], NEED[t], Same_Day_Cities[t] > csv/tiers_3a.csv;
+printf "city,name,tier,demand,ffc,same_day,required\n" > csv/plan_3a.csv;
+param Same_Day_Flag{i in I} := if sum{j in I} S[i,j]*x[j].val >= 0.5 then 1 else 0;
+param Required{i in I} := if i in MUST then 1 else 0;
+printf {i in I} '%d,"%s",%s,%.4f,%d,%d,%d\n', i, NAME[i], TIER[i], MP[i], round(x[i]), Same_Day_Flag[i], Required[i] > csv/plan_3a.csv;
+close;

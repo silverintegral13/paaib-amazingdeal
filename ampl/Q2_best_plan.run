@@ -1,0 +1,30 @@
+option solver_msg 0;
+printf "question,ffc,sdd_cities,sdd_demand_pct\n" > csv/best_summary.csv; close csv/best_summary.csv;
+printf "" > Q2_best_plan_output.txt; close Q2_best_plan_output.txt;
+
+reset; model Q2_3a.mod; model Q2_best_plan.mod; data AmazingDeal.dat;
+option solver gurobi; option gurobi_options 'mipgap=0';
+objective Num_FFC; solve > log_best_plan.tmp; let Best_N := round(Num_FFC);
+objective Same_Day_MP; solve > log_best_plan.tmp;
+printf "3(a): %s, %d FFCs, same day delivery for %d cities and %.1f%% of demand potential\n", solve_result, sum{j in I} x[j],
+    card({i in I: c[i] > 0.5}), 100*Same_Day_MP/sum{i in I} MP[i] >> Q2_best_plan_output.txt;
+printf {j in I: x[j] > 0.5} "%4d  %-45s %s\n", j, NAME[j], TIER[j] >> Q2_best_plan_output.txt;
+printf "\n" >> Q2_best_plan_output.txt;
+printf "3a,%d,%d,%.4f\n", sum{j in I} x[j], card({i in I: c[i] > 0.5}), 100*Same_Day_MP/sum{i in I} MP[i] >> csv/best_summary.csv;
+printf "city,ffc,same_day\n" > csv/best_3a.csv;
+printf {i in I} "%d,%d,%d\n", i, round(x[i]), round(c[i]) > csv/best_3a.csv;
+close;
+
+reset; model Q2_3b.mod; model Q2_best_plan.mod; data AmazingDeal.dat;
+option solver gurobi; option gurobi_options 'mipgap=0';
+objective Num_FFC; solve > log_best_plan.tmp; let Best_N := round(Num_FFC);
+objective Same_Day_MP; solve > log_best_plan.tmp;
+printf "3(b): %s, %d FFCs, same day delivery for %d cities and %.1f%% of demand potential\n", solve_result, sum{j in I} x[j],
+    card({i in I: c[i] > 0.5}), 100*Same_Day_MP/sum{i in I} MP[i] >> Q2_best_plan_output.txt;
+printf {j in I: x[j] > 0.5} "%4d  %-45s %s\n", j, NAME[j], TIER[j] >> Q2_best_plan_output.txt;
+printf "\n" >> Q2_best_plan_output.txt;
+printf "3b,%d,%d,%.4f\n", sum{j in I} x[j], card({i in I: c[i] > 0.5}), 100*Same_Day_MP/sum{i in I} MP[i] >> csv/best_summary.csv;
+printf "city,ffc,same_day\n" > csv/best_3b.csv;
+printf {i in I} "%d,%d,%d\n", i, round(x[i]), round(c[i]) > csv/best_3b.csv;
+close;
+shell "rm -f log_best_plan.tmp";

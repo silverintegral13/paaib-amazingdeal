@@ -1,0 +1,114 @@
+Gurobi 14.0.0:   mip:gap = 0
+
+Case question 3(b): minimum number of FFCs
+solve_result = solved
+Num_FFC = 24
+
+R_NDD = 400
+R_SDD = 100
+
+Tier, cities, needed for same day, cities with same day in this plan
+Metros      6    5    5
+Tier 1     42   32   32
+Tier 2     45   32   32
+
+Cities with next day delivery: 486 of 486
+Cities with same day delivery (any tier): 205
+Share of demand potential with same day delivery: 69.9%
+
+FFC locations
+  37  Guwahati, Assam                               Tier 1
+  44  Raipur, Chhattisgarh                          Tier 1
+  74  Cuttack, Odisha                               Tier 2
+  90  Jhansi, Uttar Pradesh                         Tier 2
+  93  Belgaum, Karnataka                            Tier 2
+ 107  Bokaro, Jharkhand                             Tier 3
+ 135  Bardhaman, West Bengal                        Tier 3
+ 155  Hapur, Uttar Pradesh                          Tier 3
+ 198  Yamunanagar, Haryana                          Tier 3
+ 223  Panvel, Maharashtra                           Tier 3
+ 233  Khammam, Andhra Pradesh                       Tier 3
+ 241  Unnao, Uttar Pradesh                          Tier 3
+ 248  Kanchipuram, Tamil Nadu                       Tier 3
+ 257  Jaunpur, Uttar Pradesh                        Tier 3
+ 269  Erode, Tamil Nadu                             Tier 3
+ 279  Kishangarh, Rajasthan                         Tier 3
+ 283  Moga, Punjab                                  Tier 3
+ 321  Mandya, Karnataka                             Tier 3
+ 368  Jetpur Navagadh, Gujarat                      Tier 3
+ 423  Port Blair, Andaman and Nicobar Islands       Tier 3
+ 437  Wardha, Maharashtra                           Tier 3
+ 447  Kasganj, Uttar Pradesh                        Tier 3
+ 461  Khambhat, Gujarat                             Tier 3
+ 481  Dhar, Madhya Pradesh                          Tier 3
+
+Cities counted for the same day shares (chosen by the model)
+   1  New Delhi, Delhi                              Metros
+   2  Mumbai, Maharashtra                           Metros
+   3  Bangalore, Karnataka                          Metros
+   5  Chennai, Tamil Nadu                           Metros
+   6  Kolkata, West Bengal                          Metros
+   7  Ahmedabad, Gujarat                            Tier 1
+   9  Pune, Maharashtra                             Tier 1
+  10  Jaipur, Rajasthan                             Tier 1
+  11  Lucknow, Uttar Pradesh                        Tier 1
+  12  Kanpur, Uttar Pradesh                         Tier 1
+  13  Nagpur, Maharashtra                           Tier 1
+  14  Indore, Madhya Pradesh                        Tier 1
+  15  Thane, Maharashtra                            Tier 1
+  16  Ghaziabad, Uttar Pradesh                      Tier 1
+  18  Pimpri Chinchwad, Maharashtra                 Tier 1
+  21  Vadodara, Gujarat                             Tier 1
+  22  Ludhiana, Punjab                              Tier 1
+  23  Agra, Uttar Pradesh                           Tier 1
+  24  Faridabad, Haryana                            Tier 1
+  26  Navi Mumbai, Maharashtra                      Tier 1
+  27  Rajkot, Gujarat                               Tier 1
+  28  Meerut, Uttar Pradesh                         Tier 1
+  29  Kalyan-Dombivli, Maharashtra                  Tier 1
+  30  Vasai, Maharashtra                            Tier 1
+  33  Varanasi, Uttar Pradesh                       Tier 1
+  34  Amritsar, Punjab                              Tier 1
+  35  Gurgaon, Haryana                              Tier 1
+  36  Dhanbad, Jharkhand                            Tier 1
+  37  Guwahati, Assam                               Tier 1
+  38  Ranchi, Jharkhand                             Tier 1
+  39  Allahabad, Uttar Pradesh                      Tier 1
+  40  Haora, West Bengal                            Tier 1
+  41  Coimbatore, Tamil Nadu                        Tier 1
+  42  Vijayawada, Andhra Pradesh                    Tier 1
+  43  Gwalior, Madhya Pradesh                       Tier 1
+  44  Raipur, Chhattisgarh                          Tier 1
+  48  Chandigarh, Chandigarh                        Tier 1
+  49  Dharwad, Karnataka                            Tier 2
+  51  Bareilly, Uttar Pradesh                       Tier 2
+  52  Moradabad, Uttar Pradesh                      Tier 2
+  53  Aligarh, Uttar Pradesh                        Tier 2
+  54  Mysore, Karnataka                             Tier 2
+  55  Panjim, Goa                                   Tier 2
+  56  Jalandhar, Punjab                             Tier 2
+  57  Bhubaneswar, Odisha                           Tier 2
+  58  Mira-Bhayandar, Maharashtra                   Tier 2
+  60  Salem, Tamil Nadu                             Tier 2
+  62  Bhiwandi, Maharashtra                         Tier 2
+  63  Saharanpur, Uttar Pradesh                     Tier 2
+  64  Noida, Uttar Pradesh                          Tier 2
+  68  Warangal, Andhra Pradesh                      Tier 2
+  69  Amravati, Maharashtra                         Tier 2
+  71  Jamshedpur, Jharkhand                         Tier 2
+  72  Bhilai, Chhattisgarh                          Tier 2
+  73  Ferozabad, Uttar Pradesh                      Tier 2
+  74  Cuttack, Odisha                               Tier 2
+  75  Bhavnagar, Gujarat                            Tier 2
+  76  Dehradun, Uttarakhand                         Tier 2
+  77  Durgapur, West Bengal                         Tier 2
+  78  Asansol, West Bengal                          Tier 2
+  80  Loni, Uttar Pradesh                           Tier 2
+  82  Kolhapur, Maharashtra                         Tier 2
+  83  Ajmer, Rajasthan                              Tier 2
+  85  Jamnagar, Gujarat                             Tier 2
+  87  Ujjain, Madhya Pradesh                        Tier 2
+  89  Ambattur, Tamil Nadu                          Tier 2
+  90  Jhansi, Uttar Pradesh                         Tier 2
+  92  Maheshtala, West Bengal                       Tier 2
+  93  Belgaum, Karnataka                            Tier 2

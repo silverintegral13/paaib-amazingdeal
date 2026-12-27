@@ -1,0 +1,9 @@
+model,solver,variables,constraints,ffc,lp_bound
+3(a) covering model,gurobi,486,555,38,38.000000
+3(a) covering model,cplex,486,555,38,38.000000
+3(a) covering model,highs,486,555,38,38.000000
+3(a) assignment model,gurobi,28660,28660,38,38.000000
+3(b) model with s binary,gurobi,579,582,24,24.000000
+3(b) model with s binary,cplex,579,582,24,24.000000
+3(b) model with s binary,highs,579,582,24,24.000000
+3(b) model with s continuous,gurobi,579,582,24,24.000000

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AmazingDeal dashboard, Group 5</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f7;--card:#fff;--ink:#191919;--mut:#666;--grid:#e4e4e4;--off:#b9b9b9;--sd:#257de0;--fc:#f47230;--land:#f6f6f6;--edge:#8a8a8a;--p1:#257de0;--p3:#00b894;--hot:#b3261e;--hotbg:#fdecea}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101010;--card:#191919;--ink:#efefef;--mut:#9c9c9c;--grid:#333;--off:#5c5c5c;--sd:#338ced;--fc:#e76624;--land:#202020;--edge:#777;--p1:#338ced;--p3:#00a888;--hot:#ff8a80;--hotbg:#3a1a18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 18px}h1{font-size:23px;margin:0}h2{font-size:16px;margin:0 0 8px}
+p{margin:4px 0;color:var(--mut)}.card{background:var(--card);border-radius:10px;padding:16px 18px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;margin:16px 0 14px}.ctl label{color:var(--mut);font-size:13px;display:grid;gap:5px}
+select,button,input[type=number],.btn{font:inherit;padding:7px 10px;border-radius:7px;border:1px solid var(--mut);background:var(--card);color:var(--ink);text-decoration:none}
+button,select,.btn{cursor:pointer}input[type=number]{width:104px;font-variant-numeric:tabular-nums}:focus-visible{outline:2px solid var(--p1);outline-offset:2px}
+input[type=range]{width:min(260px,75vw)}.kpis,.two{display:grid;gap:14px;margin-bottom:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
+.k b{display:block;font-size:25px;font-weight:600}.k span{color:var(--mut);font-size:13px}
+svg{width:100%;height:auto;display:block}text{fill:var(--ink);font-size:13px}.m{fill:var(--mut)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:6px 8px;text-align:right;border-bottom:1px solid var(--grid)}
+td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-weight:500;font-size:13px}.scroll{overflow-x:auto}
+details{margin-bottom:14px;overflow-x:auto}summary{cursor:pointer;font-weight:600;font-size:16px}.vals{display:flex;flex-wrap:wrap;gap:14px 16px;margin-top:10px;align-items:flex-start}.vals table{width:auto}.vals td,.vals th{padding:3px 5px}.vals input[type=number]{width:92px;padding:4px 6px;appearance:textfield}.vals input::-webkit-inner-spin-button{display:none}
+.hot{background:var(--hotbg)}.k.hot b,.hot .st{color:var(--hot)}.vals input.hot,.ctl input.hot{border:2px solid var(--hot)}.vals input.chg{font-weight:700}
+.tag{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:99px;border:1px solid var(--mut);color:var(--mut)}.tag.on{border-color:var(--p3);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.chips button{padding:3px 10px;font-size:13px;border-color:var(--grid)}.chips button[aria-pressed=true]{border-color:var(--ink);font-weight:600}.chips .lim{color:var(--hot)}
+#need{display:none;border-left:4px solid var(--hot);margin-bottom:14px}#need.show{display:block}.col{display:grid;gap:14px;align-content:start}#lim td{white-space:nowrap}#lim td:first-child{white-space:normal}#cmp td,#cmp th{padding:3px 6px}#why{color:var(--ink);margin:0 0 10px}
+.leg span{margin-right:16px}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#list{columns:2;font-size:13.5px;margin:0;padding-left:20px}.vals label{color:var(--mut);font-size:13px;display:grid;gap:5px;align-content:start}.vals input[type=text]{font:inherit;padding:5px 7px;border-radius:7px;border:1px solid var(--mut);background:var(--card);color:var(--ink);width:min(165px,70vw)}
+.vals fieldset{border:1px solid var(--grid);border-radius:8px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;padding:8px 14px 12px}legend{color:var(--mut);font-size:13px;padding:0 5px}#ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#ch button{padding:3px 10px;font-size:13px}
+</style></head><body><main>
+<h1>AmazingDeal: how many FFCs are needed for same day delivery?</h1>
+<p>Group 5, PAAIB Assignment 1. Every plan is an AMPL run. All plans give next day delivery to all 486 cities. <span class="tag" id="mode">Showing saved AMPL runs</span></p>
+<div class="card ctl"><label>Question<select id="q"><option value="3a">3(a) top cities of each tier are fixed</option><option value="3b">3(b) model chooses the cities</option></select></label>
+<label>What to change<select id="l"></select></label>
+<label><span id="lab"></span><input type="range" id="sl"></label>
+<label><span>Exact value</span><input type="number" id="ex" step="any" min="0"></label>
+<button id="rst">Back to the case</button><a class="btn" id="colab" target="_blank" rel="noopener" href="__COLAB__">Open the AMPL notebook</a><button id="copy">Copy link to these values</button></div>
+<details class="card" open><summary>All values</summary><div class="vals" id="vals"></div>
+<div class="vals"><fieldset><legend>One city</legend><label>City<input type="text" id="c1" list="cities"></label><label>Demand potential<input type="number" id="cmp" min="0" step="any" style="width:125px"></label><label>Tier<select id="ct1"><option>Metros</option><option>Tier 1</option><option>Tier 2</option><option>Tier 3</option></select></label></fieldset>
+<fieldset><legend>Distance between two cities</legend><label>From<input type="text" id="d1" list="cities"></label><label>To<input type="text" id="d2" list="cities"></label><label>Distance (km)<input type="number" id="dk" min="0" step="any"></label></fieldset></div>
+<datalist id="cities"></datalist><div id="ch"></div><p>Bold means changed from the case. Red means this value is limiting the plan now.</p></details>
+<div class="card" id="need" role="status"></div>
+<div class="kpis" id="kpi"></div>
+<div class="two"><div><div class="card" style="margin-bottom:14px"><h2>Where the FFCs are</h2><p class="leg"><span><i style="background:var(--fc)"></i>FFC</span><span><i style="background:var(--sd)"></i>Same day</span><span><i style="background:var(--off)"></i>Next day only</span></p>
+<div id="map"></div><p id="tip">Hover over a city to see its name. Positions are worked out from the case distances.</p></div>
+<div class="card"><h2>FFC cities</h2><ol id="list"></ol></div></div>
+<div><div class="card scroll" style="margin-bottom:14px"><h2>What is limiting the plan</h2><p id="why"></p><table id="lim"></table></div>
+<div class="card" style="margin-bottom:14px"><h2 id="ct"></h2><div class="chips" id="chips"></div><div id="line"></div><p id="tip2">Click on the chart to select a run.</p></div></div></div>
+</main><script>
+const D=__DATA__,$=i=>document.getElementById(i),f=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),show=v=>v.toLocaleString('en-US',{maximumFractionDigits:4});
+const N=D.name.length,TT=['Metros','Tier 1','Tier 2'],SK=['sM','s1','s2'],B={q:'3a',rn:400,rs:100,sh:[80,75,70],mp:{},t:{},d:{}},copy=o=>JSON.parse(JSON.stringify(o)),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+// the values that can be moved with the slider: range of the slider, step, unit
+const L={rs:['Same day range',50,400,25,'km'],all:['Same share in all three tiers',0,100,5,'%'],sM:['Share of Metros',0,100,5,'%'],s1:['Share of Tier 1',0,100,5,'%'],s2:['Share of Tier 2',0,100,5,'%'],rn:['Next day range',100,800,50,'km']};
+const get=(P,l)=>l==='all'?(P.sh.every(v=>v===P.sh[0])?P.sh[0]:null):l[0]==='s'&&l!=='rs'?P.sh[SK.indexOf(l)]:P[l];
+const put=(P,l,v)=>{const Q=copy(P);if(l==='all')Q.sh=[v,v,v];else if(l==='rs'||l==='rn')Q[l]=v;else Q.sh[SK.indexOf(l)]=v;return Q};
+// name of a set of values = what differs from the case. With no same day share, the same day range does not matter.
+function key(P){const o=[],z=P.sh.every(v=>v===0);if(P.rn!==400)o.push('rn='+P.rn);if(P.rs!==100&&!z)o.push('rs='+P.rs);SK.forEach((k,i)=>{if(P.sh[i]!==B.sh[i])o.push(k+'='+P.sh[i])});
+ for(const[k,n]of[['mp','m'],['t','t'],['d','d']])Object.keys(P[k]).sort((a,b)=>parseInt(a)-parseInt(b)||(a<b?-1:1)).forEach(i=>o.push(n+i+'='+(k==='t'?['Metros','Tier 1','Tier 2','Tier 3'].indexOf(P.t[i]):P[k][i])));return P.q+'|'+o.join('&')}
+function parse(s){const P=copy(B),ok=i=>i>=1&&i<=N;decodeURIComponent(s.replace(/^#/,'')).split(/[|&]/).forEach(t=>{if(t==='3a'||t==='3b'){P.q=t;return}const[a,b]=t.split('='),v=Number(b);if(b===undefined||b===''||!isFinite(v)||v<0)return;let m;
+ if(a==='rs'||a==='rn')P[a]=v;else if(SK.includes(a)&&v<=100)P.sh[SK.indexOf(a)]=v;else if((m=a.match(/^m(\d+)$/))&&ok(+m[1]))P.mp[+m[1]]=v;else if((m=a.match(/^t(\d+)$/))&&ok(+m[1])&&[0,1,2,3].includes(v))P.t[+m[1]]=['Metros','Tier 1','Tier 2','Tier 3'][v];else if((m=a.match(/^d(\d+)_(\d+)$/))&&ok(+m[1])&&ok(+m[2])&&+m[1]<+m[2])P.d[+m[1]+'_'+ +m[2]]=v});return P}
+let R=new Map(Object.entries(D.runs)),P=parse(location.hash),l='rs',view='rs',live=false,busy=false,gen=0,err='';
+$('l').innerHTML=Object.keys(L).map(k=>`<option value="${k}">${L[k][0]} (${L[k][4]})</option>`).join('');$('cities').innerHTML=D.name.map(n=>`<option value="${esc(n)}">`).join('');
+const rad=Math.PI/180,U=D.pos.map(([x,y])=>[Math.cos(y*rad)*Math.cos(x*rad),Math.cos(y*rad)*Math.sin(x*rad),Math.sin(y*rad)]);
+const base=(i,j)=>{if(i===j)return 0;const a=U[i-1],b=U[j-1],c=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);return 2*6378.137*Math.asin(Math.min(1,c/2))},dk=(i,j)=>i<j?i+'_'+j:j+'_'+i,dist=(P,i,j)=>P.d[dk(i,j)]??base(i,j);
+const tier=(P,i)=>P.t[i]||D.tier[i-1],mp=(P,i)=>P.mp[i]??D.mp[i-1],ids=D.name.map((_,i)=>i+1),near=(P,F,r)=>ids.filter(i=>F.some(j=>dist(P,i,j)<=r));
+const need=(P,k)=>{const n=ids.filter(i=>tier(P,i)===TT[k]).length;return[Math.ceil(P.sh[k]/100*n-1e-9),n]};
+const drops=P=>({NDD:put(P,'rn',99999),sM:put(P,'sM',0),s1:put(P,'s1',0),s2:put(P,'s2',0),all:put(P,'all',0)});
+// a rule limits the plan if fewer FFCs would be enough without it. Each "without" number is its own AMPL run.
+function limits(P){const r=R.get(key(P));if(!r)return null;const n=r.n,o={},H={};for(const[k,Q]of Object.entries(drops(P))){const q=R.get(key(Q));o[k]=q?q.n:null}
+ for(const k of SK)if(o[k]!==null&&o[k]<n)H[k]=n-o[k];if(o.all!==null&&o.all<n){H.rs=n-o.all;if(SK.every(k=>o[k]===null))H.all=n-o.all}if(o.NDD!==null&&o.NDD<n||o.all===n)H.rn=o.NDD===null?1:n-o.NDD||1;return{n,o,H}}
+function why(z){if(!z)return '';const{n,o}=z,a=[];if(o.all!==null){const d=n-o.all;a.push(d>0?`Without any same day rule ${o.all} FFCs are enough, so ${d} of the ${n} are there only for same day delivery. The same day range and the shares are what limit the plan.`:`Next day delivery alone already needs ${n} FFCs, so the same day rules add nothing here. The next day range is what limits the plan.`)}
+ const t=SK.map((k,i)=>[o[k]===null?0:n-o[k],TT[i]]).sort((x,y)=>y[0]-x[0]);if(t[0][0]>0)a.push(`${t[0][1]} is the tier that costs the most: without its share, ${t[0][0]} fewer FFC${t[0][0]>1?'s':''} would do.`);
+ if(o.NDD!==null&&n-o.NDD>0&&o.all<n)a.push(`Next day delivery adds only ${n-o.NDD}.`);if(o.NDD===null)a.push('A dash means that this run is not saved. The AMPL notebook solves it.');return a.join(' ')}
+const W=520,FL=Math.cos(22*rad),s0=(W-20)/((97.45-68.1)*FL),xy=([x,y])=>[10+(x-68.1)*FL*s0,10+(37.12-y)*s0],HH=Math.round(20+(37.12-6.7)*s0);
+const land=D.land.map(p=>'M'+p.map(q=>xy(q).map(v=>v.toFixed(1)).join(',')).join('L')+'Z').join('');
+function map(r,S){const F=new Set(r?r.f:[]);let a='',b='',c='';ids.forEach(i=>{const[x,y]=xy(D.pos[i-1]).map(v=>+v.toFixed(1)),t=`data-c="${i}"`;if(F.has(i))c+=`<path ${t} d="M${x},${y-7}l7,7l-7,7l-7,-7z" fill="var(--fc)" stroke="var(--card)" stroke-width="1.5"/>`;
+  else if(S.has(i))b+=`<circle ${t} cx="${x}" cy="${y}" r="3.6" fill="var(--sd)"/>`;else a+=`<circle ${t} cx="${x}" cy="${y}" r="3" fill="var(--off)"/>`});
+ $('map').innerHTML=`<svg viewBox="0 0 ${W} ${HH}" role="img" aria-label="Map of India with FFCs and city coverage"><path d="${land}" fill="var(--land)" stroke="var(--edge)" stroke-width="1"/>${a+b+c}</svg>`;
+ $('map').firstChild.onmousemove=e=>{const i=+e.target.dataset?.c;if(i)$('tip').textContent=`${D.name[i-1]} (${tier(P,i)}): `+(!r?'not solved yet':F.has(i)?'has an FFC':S.has(i)?'same day delivery':'next day delivery only')}}
+const pts=k=>{const[,a,b,s]=L[k],o=[];for(let v=a;v<=b;v+=s)o.push(v);const c=get(P,k);if(c!==null&&!o.includes(c))o.push(c);return o.sort((x,y)=>x-y)};
+function line(){const A=pts(view),at=(q,v)=>R.get(key(put({...P,q},view,v))),H=250,l0=44,r=14,t=16,b=42,ser=['3a','3b'].map(q=>[q,A.map(v=>[v,at(q,v)]).filter(p=>p[1])]),all=ser.flatMap(s=>s[1].map(p=>p[1].n));
+ $('ct').textContent='Minimum FFCs as the '+L[view][0].toLowerCase()+' changes';const me=ser.find(s=>s[0]===P.q)[1];
+ if(me.length<2){$('line').innerHTML=`<p style="padding:70px 0;text-align:center">${live?'AMPL is solving':'Open the AMPL notebook to draw this line for the values above.'}</p>`;return}
+ const top=Math.max(60,Math.ceil(Math.max(...all)/10)*10),st=top>100?Math.ceil(top/60)*10:10,x=v=>l0+(v-A[0])/(A.at(-1)-A[0])*(W-l0-r),y=n=>t+(top-n)/top*(H-t-b);let o='';
+ for(let n=0;n<=top;n+=st)o+=`<line x1="${l0}" x2="${W-r}" y1="${y(n)}" y2="${y(n)}" stroke="var(--grid)"/><text class="m" x="${l0-8}" y="${y(n)+4}" text-anchor="end">${n}</text>`;
+ const g=L[view];for(let v=g[1],i=0;v<=g[2];v+=g[3],i++)if(i%(g[4]==='km'?2:4)===0)o+=`<text class="m" x="${x(v)}" y="${H-22}" text-anchor="${v===g[2]?'end':'middle'}">${v}</text>`;
+ o+=`<text class="m" x="${(l0+W-r)/2}" y="${H-3}" text-anchor="middle">${g[0]} (${g[4]})</text>`;
+ for(const[q,p]of ser){if(p.length<2)continue;const on=q===P.q;o+=`<path d="M${p.map(z=>x(z[0])+','+y(z[1].n)).join('L')}" fill="none" stroke="${on?'var(--ink)':'var(--off)'}" stroke-width="2"/>`;
+  const w=p.reduce((m,z)=>{const e=at(q==='3a'?'3b':'3a',z[0]),d=e?Math.abs(e.n-z[1].n):0;return d>m[1]?[z,d]:m},[p[p.length>>1],-1])[0];o+=`<text x="${x(w[0])+8}" y="${y(w[1].n)+(q==='3a'?-10:22)}" ${on?'font-weight="600"':'class="m"'}>3(${q[1]})</text>`}
+ const c=get(P,view),z=c===null?null:at(P.q,c);if(z)o+=`<circle cx="${x(c)}" cy="${y(z.n)}" r="6" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`;
+ const w=(W-l0-r)/(A.length-1);A.forEach(v=>o+=`<rect data-v="${v}" x="${x(v)-w/2}" y="${t}" width="${w}" height="${H-t-b}" fill="transparent" style="cursor:pointer"/>`);
+ $('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Minimum FFCs line chart">${o}</svg>`;$('line').onmousemove=e=>{const v=e.target.dataset?.v;if(v){const q=at(P.q,+v);$('tip2').textContent=`${v} ${L[view][4]}: `+(q?q.n+' FFCs':'not solved yet')}};
+ $('line').onclick=e=>{const v=e.target.dataset?.v;if(v){l=view;set(put(P,view,+v))}}}
+function chips(z){const H=z?Object.keys(L).filter(k=>z.H[k]).sort((a,b)=>(b==='rs')-(a==='rs')||z.H[b]-z.H[a]):[],a=[...new Set([...H,l])];if(z&&!a.includes(view))view=H[0]||l;
+ $('chips').innerHTML=a.map(k=>`<button data-v="${k}" aria-pressed="${k===view}" class="${H.includes(k)?'lim':''}">${L[k][0]}${H.includes(k)?' (limiting)':''}</button>`).join('');$('chips').querySelectorAll('button').forEach(e=>e.onclick=()=>{view=e.dataset.v;draw();solve()})}
+const city=s=>{const i=D.name.findIndex(n=>n.toLowerCase()===s.trim().toLowerCase());return i<0?0:i+1};
+function vals(z){const H=z?z.H:{},ip=(k,n)=>`<label>${n}<input type="number" min="0" ${k[0]==='s'&&k!=='rs'?'max="100"':''} step="any" data-id="${k}" value="${get(P,k)}" class="${get(P,k)!==get(B,k)?'chg':''} ${H[k]?'hot':''}"></label>`;
+ $('vals').innerHTML=ip('rn','Next day range (km)')+ip('rs','Same day range (km)')+ip('sM','Metros with same day (%)')+ip('s1','Tier 1 with same day (%)')+ip('s2','Tier 2 with same day (%)');$('vals').querySelectorAll('input').forEach(e=>e.onchange=()=>enter(e.dataset.id,e));
+ const c=[];for(const i in P.mp)c.push(['mp',i,`${D.name[i-1]}: demand ${f(P.mp[i])}`]);for(const i in P.t)c.push(['t',i,`${D.name[i-1]}: ${P.t[i]}`]);for(const i in P.d){const[a,b]=i.split('_');c.push(['d',i,`${D.name[a-1]} to ${D.name[b-1]}: ${show(P.d[i])} km`])}
+ $('ch').innerHTML=c.map(([a,b,t])=>`<button data-a="${a}" data-b="${b}" title="Put back the case value">${esc(t)} &times;</button>`).join('');$('ch').querySelectorAll('button').forEach(e=>e.onclick=()=>{const Q=copy(P);delete Q[e.dataset.a][e.dataset.b];set(Q);fill()})}
+function enter(k,e){const v=Number(e.value);if(e.value===''||!isFinite(v)||v<0||k[0]==='s'&&k!=='rs'&&v>100||k==='all'&&v>100){e.value=get(P,k)??'';return}l=k;set(put(P,k,v))}
+function fill(){const i=city($('c1').value),a=city($('d1').value),b=city($('d2').value);$('cmp').disabled=$('ct1').disabled=!i;if(i){$('cmp').value=mp(P,i);$('ct1').value=tier(P,i)}else $('cmp').value='';$('dk').disabled=!a||!b||a===b;$('dk').value=a&&b&&a!==b?+dist(P,a,b).toFixed(1):''}
+function draw(){const r=R.get(key(P)),z=limits(P);chips(z);$('q').value=P.q;$('l').value=l;const g=L[l],v=get(P,l);$('sl').min=g[1];$('sl').max=g[2];$('sl').step=g[3];$('sl').value=v??75;
+ $('lab').textContent=v===null?`${g[0]}: not the same now`:`${g[0]}: ${show(v)} ${g[4]}${v===get(B,l)?' (case)':''}`;$('ex').value=v??'';$('ex').className=z&&z.H[l]?'hot':'';
+ $('need').className='card'+(r||live?(err?' show':''):' show');$('need').textContent=err||'These values do not have a saved AMPL run yet. Press "Open the AMPL notebook", run all cells, and change the values on the dashboard inside the notebook. AMPL then solves every change. "Copy link to these values" carries them over.';
+ const S=new Set(r?near(P,r.f,P.rs):[]),T=ids.reduce((a,i)=>a+mp(P,i),0),wait=busy?'Solving':'Not solved';
+ $('kpi').innerHTML=[['Minimum number of FFCs',r?r.n:wait,'question 3('+P.q[1]+')'],['Cities with same day delivery',r?S.size:'-','of 486 cities'],['Demand with same day delivery',r?f(100*[...S].reduce((a,i)=>a+mp(P,i),0)/T,1)+'%':'-','of total demand potential']].map(k=>`<div class="card k"><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+ map(r,S);line();vals(z);$('why').textContent=why(z);
+ if(z){const row=(n,nd,cv,k,h)=>`<tr class="${h?'hot':''}"><td>${n}</td><td>${nd}</td><td>${cv}</td><td class="st">${z.o[k]===null?'-':z.o[k]}</td></tr>`;
+  $('lim').innerHTML='<tr><th>Rule</th><th>Cities needed</th><th>Cities covered</th><th>FFCs without this rule</th></tr>'+SK.map((k,i)=>{const[a,n]=need(P,i);return row('Same day, '+TT[i],(P.q==='3a'?'top ':'any ')+a+' of '+n,ids.filter(c=>tier(P,c)===TT[i]&&S.has(c)).length,k,z.H[k])}).join('')+row('All three same day rules','','','all',z.o.all!==null&&z.o.all<z.n)+row('Next day, all cities',N,near(P,r.f,P.rn).length,'NDD',z.H.rn)}else $('lim').innerHTML='';
+ $('list').innerHTML=r?r.f.map(i=>`<li>${esc(D.name[i-1])}</li>`).join(''):''}
+function set(Q){P=Q;const k=key(P);try{history.replaceState(null,'',k==='3a|'?location.pathname+location.search:'#'+k)}catch(e){}draw();solve()}
+// ---- link to the AMPL notebook. The page sends the values, AMPL in the notebook sends the FFC cities back.
+const wait={};let no=0;const ask=(batch,main)=>new Promise((ok,bad)=>{wait[++no]={ok,bad};parent.postMessage({type:'paaib-solve',id:no,batch,main},'*')});
+addEventListener('message',e=>{if(e.source!==parent||parent===window||!e.data)return;const m=e.data;
+ if(m.type==='paaib-ready'&&!live){live=true;$('mode').textContent='Connected to AMPL ('+String(m.solver).slice(0,20)+')';$('mode').className='tag on';$('colab').style.display='none';solve()}
+ if(m.type==='paaib-result'&&wait[m.id]){m.error?wait[m.id].bad(m.error):wait[m.id].ok(m.results);delete wait[m.id]}});
+async function solve(){const g=++gen;if(!live)return;const go=async(Q,main)=>{if(!R.has(key(Q))){const[r]=await ask([Q],main);R.set(key(Q),r)}return g===gen};
+ try{if(!R.has(key(P))){busy=true;draw();await new Promise(r=>setTimeout(r,250));if(g!==gen||!await go(copy(P),true))return;busy=false;err='';draw()}
+  for(const Q of Object.values(drops(P)))if(!await go(Q,false))return;draw();
+  for(const v of pts(view)){if(!await go(put(P,view,v),false))return;line()}
+ }catch(x){if(g!==gen)return;busy=false;err='The notebook could not solve this: '+x;draw()}finally{if(g===gen)busy=false}}
+if(parent!==window)parent.postMessage({type:'paaib-hello'},'*');
+$('q').onchange=e=>set({...copy(P),q:e.target.value});$('l').onchange=e=>{l=view=e.target.value;draw();solve()};$('sl').oninput=e=>set(put(P,l,+e.target.value));$('ex').onchange=e=>enter(l,e.target);
+$('c1').oninput=$('d1').oninput=$('d2').oninput=fill;
+$('cmp').onchange=()=>{const i=city($('c1').value),v=Number($('cmp').value);if(!i||$('cmp').value===''||!isFinite(v)||v<0){fill();return}const Q=copy(P);if(v===D.mp[i-1])delete Q.mp[i];else Q.mp[i]=v;set(Q)};
+$('ct1').onchange=()=>{const i=city($('c1').value);if(!i)return;const Q=copy(P);if($('ct1').value===D.tier[i-1])delete Q.t[i];else Q.t[i]=$('ct1').value;set(Q)};
+$('dk').onchange=()=>{const a=city($('d1').value),b=city($('d2').value),v=Number($('dk').value);if(!a||!b||a===b||$('dk').value===''||!isFinite(v)||v<0){fill();return}const Q=copy(P);Q.d[dk(a,b)]=v;set(Q)};
+$('rst').onclick=()=>{l=view='rs';err='';set({...copy(B),q:P.q});$('c1').value=$('d1').value=$('d2').value='';fill()};
+$('copy').onclick=async()=>{const k=key(P),u='__PAGE__'+(k==='3a|'?'':'#'+k);try{await navigator.clipboard.writeText(u);$('copy').textContent='Copied'}catch(e){prompt('Copy this link',u)}setTimeout(()=>$('copy').textContent='Copy link to these values',1500)};
+draw();fill();
+// newer saved runs, if the notebook has written them to the repository
+if(location.protocol.startsWith('http'))fetch('saved_runs.json').then(r=>r.ok?r.json():{}).then(o=>{for(const k in o)R.set(k,o[k]);draw()}).catch(()=>{});
+</script></body></html>

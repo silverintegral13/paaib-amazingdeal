@@ -1,0 +1,14 @@
+# MADE-UP data, only to test that the models run on a different size.
+param NC := 6;  param R_NDD := 300;  param R_SDD := 80;
+set TIERS := "Big" "Small";
+param SHARE := "Big" 0.5  "Small" 0.6;
+param:  NAME  TIER  MP :=
+1 "A" "Big" 90   2 "B" "Big" 70   3 "C" "Small" 40
+4 "D" "Small" 35 5 "E" "Small" 20 6 "F" "Other" 5;
+param D: 1 2 3 4 5 6 :=
+1 0 200 60 250 420 500
+2 200 0 180 70 230 310
+3 60 180 0 210 390 450
+4 250 70 210 0 160 260
+5 420 230 390 160 0 75
+6 500 310 450 260 75 0;

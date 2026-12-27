@@ -1,0 +1,66 @@
+3(a): solved, 38 FFCs, same day delivery for 291 cities and 85.9% of demand potential
+  17  Bhopal, Madhya Pradesh                        Tier 1
+  19  Visakhapatnam, Andhra Pradesh                 Tier 1
+  37  Guwahati, Assam                               Tier 1
+  50  Solapur, Maharashtra                          Tier 2
+  56  Jalandhar, Punjab                             Tier 2
+  66  Bikaner, Rajasthan                            Tier 2
+  74  Cuttack, Odisha                               Tier 2
+  93  Belgaum, Karnataka                            Tier 2
+  96  Tirunelveli, Tamil Nadu                       Tier 3
+ 107  Bokaro, Jharkhand                             Tier 3
+ 118  Thrissur, Kerala                              Tier 3
+ 135  Bardhaman, West Bengal                        Tier 3
+ 155  Hapur, Uttar Pradesh                          Tier 3
+ 167  Arrah, Bihar                                  Tier 3
+ 198  Yamunanagar, Haryana                          Tier 3
+ 205  Eluru, Andhra Pradesh                         Tier 3
+ 223  Panvel, Maharashtra                           Tier 3
+ 241  Unnao, Uttar Pradesh                          Tier 3
+ 246  Bharuch, Gujarat                              Tier 3
+ 248  Kanchipuram, Tamil Nadu                       Tier 3
+ 264  Rajnandgaon, Chhattisgarh                     Tier 3
+ 269  Erode, Tamil Nadu                             Tier 3
+ 279  Kishangarh, Rajasthan                         Tier 3
+ 307  Nalgonda, Andhra Pradesh                      Tier 3
+ 321  Mandya, Karnataka                             Tier 3
+ 352  Anantnag, Jammu and Kashmir                   Tier 3
+ 373  Pudukkottai, Tamil Nadu                       Tier 3
+ 394  Gondal, Gujarat                               Tier 3
+ 402  Silvassa, Dadra & Nagar Haveli                Tier 3
+ 403  Azamgarh, Uttar Pradesh                       Tier 3
+ 417  Sanand, Gujarat                               Tier 3
+ 423  Port Blair, Andaman and Nicobar Islands       Tier 3
+ 437  Wardha, Maharashtra                           Tier 3
+ 444  Udgir, Maharashtra                            Tier 3
+ 447  Kasganj, Uttar Pradesh                        Tier 3
+ 470  Chalisgaon, Maharashtra                       Tier 3
+ 471  Nagda, Madhya Pradesh                         Tier 3
+ 486  Sircilla, Andhra Pradesh                      Tier 3
+
+3(b): solved, 24 FFCs, same day delivery for 218 cities and 70.6% of demand potential
+  12  Kanpur, Uttar Pradesh                         Tier 1
+  37  Guwahati, Assam                               Tier 1
+  43  Gwalior, Madhya Pradesh                       Tier 1
+  56  Jalandhar, Punjab                             Tier 2
+  74  Cuttack, Odisha                               Tier 2
+  93  Belgaum, Karnataka                            Tier 2
+ 107  Bokaro, Jharkhand                             Tier 3
+ 118  Thrissur, Kerala                              Tier 3
+ 135  Bardhaman, West Bengal                        Tier 3
+ 155  Hapur, Uttar Pradesh                          Tier 3
+ 198  Yamunanagar, Haryana                          Tier 3
+ 205  Eluru, Andhra Pradesh                         Tier 3
+ 223  Panvel, Maharashtra                           Tier 3
+ 248  Kanchipuram, Tamil Nadu                       Tier 3
+ 257  Jaunpur, Uttar Pradesh                        Tier 3
+ 264  Rajnandgaon, Chhattisgarh                     Tier 3
+ 279  Kishangarh, Rajasthan                         Tier 3
+ 321  Mandya, Karnataka                             Tier 3
+ 423  Port Blair, Andaman and Nicobar Islands       Tier 3
+ 437  Wardha, Maharashtra                           Tier 3
+ 447  Kasganj, Uttar Pradesh                        Tier 3
+ 461  Khambhat, Gujarat                             Tier 3
+ 466  Dhoraji, Gujarat                              Tier 3
+ 471  Nagda, Madhya Pradesh                         Tier 3
+

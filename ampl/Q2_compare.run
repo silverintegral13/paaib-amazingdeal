@@ -1,0 +1,50 @@
+# Solves every formulation of 3(a) and 3(b) on the same data.
+option solver_msg 0;
+printf "%-34s %-8s %10s %12s %8s %12s\n", "model", "solver", "variables", "constraints", "FFCs", "LP bound" > Q2_compare_output.txt;
+printf "model,solver,variables,constraints,ffc,lp_bound\n" > csv/compare.csv;
+close;
+
+reset; model Q2_3a.mod; data AmazingDeal.dat;
+param lp_bound;
+option gurobi_options 'mipgap=0'; option cplex_options 'mipgap=0'; option highs_options 'mip:gap=0';
+option solver gurobi; option relax_integrality 1; solve > log_compare.tmp; let lp_bound := Num_FFC; option relax_integrality 0;
+for {q in {"gurobi","cplex","highs"}} {
+    option solver (q); solve > log_compare.tmp;
+    printf "%-34s %-8s %10d %12d %8d %12.4f\n", "3(a) covering model", q, _nvars, _ncons, Num_FFC, lp_bound >> Q2_compare_output.txt;
+    printf "3(a) covering model,%s,%d,%d,%d,%.6f\n", q, _nvars, _ncons, Num_FFC, lp_bound >> csv/compare.csv;
+}
+close;
+
+reset; model Q2_3a_assign.mod; data AmazingDeal.dat;
+param lp_bound;
+option gurobi_options 'mipgap=0'; option cplex_options 'mipgap=0'; option highs_options 'mip:gap=0';
+option solver gurobi; option relax_integrality 1; solve > log_compare.tmp; let lp_bound := Num_FFC; option relax_integrality 0;
+for {q in {"gurobi"}} {
+    option solver (q); solve > log_compare.tmp;
+    printf "%-34s %-8s %10d %12d %8d %12.4f\n", "3(a) assignment model", q, _nvars, _ncons, Num_FFC, lp_bound >> Q2_compare_output.txt;
+    printf "3(a) assignment model,%s,%d,%d,%d,%.6f\n", q, _nvars, _ncons, Num_FFC, lp_bound >> csv/compare.csv;
+}
+close;
+
+reset; model Q2_3b.mod; data AmazingDeal.dat;
+param lp_bound;
+option gurobi_options 'mipgap=0'; option cplex_options 'mipgap=0'; option highs_options 'mip:gap=0';
+option solver gurobi; option relax_integrality 1; solve > log_compare.tmp; let lp_bound := Num_FFC; option relax_integrality 0;
+for {q in {"gurobi","cplex","highs"}} {
+    option solver (q); solve > log_compare.tmp;
+    printf "%-34s %-8s %10d %12d %8d %12.4f\n", "3(b) model with y binary", q, _nvars, _ncons, Num_FFC, lp_bound >> Q2_compare_output.txt;
+    printf "3(b) model with y binary,%s,%d,%d,%d,%.6f\n", q, _nvars, _ncons, Num_FFC, lp_bound >> csv/compare.csv;
+}
+close;
+
+reset; model Q2_3b_relaxed_y.mod; data AmazingDeal.dat;
+param lp_bound;
+option gurobi_options 'mipgap=0'; option cplex_options 'mipgap=0'; option highs_options 'mip:gap=0';
+option solver gurobi; option relax_integrality 1; solve > log_compare.tmp; let lp_bound := Num_FFC; option relax_integrality 0;
+for {q in {"gurobi"}} {
+    option solver (q); solve > log_compare.tmp;
+    printf "%-34s %-8s %10d %12d %8d %12.4f\n", "3(b) model with y continuous", q, _nvars, _ncons, Num_FFC, lp_bound >> Q2_compare_output.txt;
+    printf "3(b) model with y continuous,%s,%d,%d,%d,%.6f\n", q, _nvars, _ncons, Num_FFC, lp_bound >> csv/compare.csv;
+}
+close;
+shell "rm -f log_compare.tmp";
