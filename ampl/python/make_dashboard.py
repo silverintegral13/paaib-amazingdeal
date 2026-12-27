@@ -5,7 +5,6 @@ import csv, json
 from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 PAGE = "https://silverintegral13.github.io/paaib-amazingdeal/"
-COLAB = "https://colab.research.google.com/github/silverintegral13/paaib-amazingdeal/blob/main/Q2_AmazingDeal.ipynb"
 def read(n):
     with open(BASE / "csv" / n) as f: return list(csv.DictReader(f))
 CASE = {"sM": 80, "s1": 75, "s2": 70}
@@ -27,7 +26,7 @@ data = dict(pos=json.loads((BASE / "csv" / "map_positions.json").read_text()),
             name=[r["name"] for r in base["3a"]], tier=[r["tier"] for r in base["3a"]],
             mp=[float(r["demand"]) for r in base["3a"]], runs=runs)
 html = (Path(__file__).parent / "dashboard_template.html").read_text()
-html = html.replace("__DATA__", json.dumps(data, separators=(",", ":"))).replace("__COLAB__", COLAB).replace("__PAGE__", PAGE)
+html = html.replace("__DATA__", json.dumps(data, separators=(",", ":"))).replace("__PAGE__", PAGE)
 out = BASE / "dashboard"; out.mkdir(exist_ok=True)
 (out / "Q2_dashboard.html").write_text(html)
 if not (out / "saved_runs.json").exists():      # keep a newer file written by the notebook

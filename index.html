@@ -31,7 +31,7 @@ details{margin-bottom:14px;overflow-x:auto}summary{cursor:pointer;font-weight:60
 <label>What to change<select id="l"></select></label>
 <label><span id="lab"></span><input type="range" id="sl"></label>
 <label><span>Exact value</span><input type="number" id="ex" step="any" min="0"></label>
-<button id="rst">Back to the case</button><a class="btn" id="colab" target="_blank" rel="noopener" href="https://colab.research.google.com/github/silverintegral13/paaib-amazingdeal/blob/main/Q2_AmazingDeal.ipynb">Open the AMPL notebook</a><button id="copy">Copy link to these values</button></div>
+<button id="rst">Back to the case</button><button id="copy">Copy link to these values</button></div>
 <details class="card" open><summary>All values</summary><div class="vals" id="vals"></div>
 <div class="vals"><fieldset><legend>One city</legend><label>City<input type="text" id="c1" list="cities"></label><label>Demand potential<input type="number" id="cmp" min="0" step="any" style="width:125px"></label><label>Tier<select id="ct1"><option>Metros</option><option>Tier 1</option><option>Tier 2</option><option>Tier 3</option></select></label></fieldset>
 <fieldset><legend>Distance between two cities</legend><label>From<input type="text" id="d1" list="cities"></label><label>To<input type="text" id="d2" list="cities"></label><label>Distance (km)<input type="number" id="dk" min="0" step="any"></label></fieldset></div>
@@ -77,7 +77,7 @@ function map(r,S){const F=new Set(r?r.f:[]);let a='',b='',c='';ids.forEach(i=>{c
 const pts=k=>{const[,a,b,s]=L[k],o=[];for(let v=a;v<=b;v+=s)o.push(v);const c=get(P,k);if(c!==null&&!o.includes(c))o.push(c);return o.sort((x,y)=>x-y)};
 function line(){const A=pts(view),at=(q,v)=>R.get(key(put({...P,q},view,v))),H=250,l0=44,r=14,t=16,b=42,ser=['3a','3b'].map(q=>[q,A.map(v=>[v,at(q,v)]).filter(p=>p[1])]),all=ser.flatMap(s=>s[1].map(p=>p[1].n));
  $('ct').textContent='Minimum FFCs as the '+L[view][0].toLowerCase()+' changes';const me=ser.find(s=>s[0]===P.q)[1];
- if(me.length<2){$('line').innerHTML=`<p style="padding:70px 0;text-align:center">${live?'AMPL is solving':'Open the AMPL notebook to draw this line for the values above.'}</p>`;return}
+ if(me.length<2){$('line').innerHTML=`<p style="padding:70px 0;text-align:center">${live?'AMPL is solving':'This line has no saved AMPL runs for the values above.'}</p>`;return}
  const top=Math.max(60,Math.ceil(Math.max(...all)/10)*10),st=top>100?Math.ceil(top/60)*10:10,x=v=>l0+(v-A[0])/(A.at(-1)-A[0])*(W-l0-r),y=n=>t+(top-n)/top*(H-t-b);let o='';
  for(let n=0;n<=top;n+=st)o+=`<line x1="${l0}" x2="${W-r}" y1="${y(n)}" y2="${y(n)}" stroke="var(--grid)"/><text class="m" x="${l0-8}" y="${y(n)+4}" text-anchor="end">${n}</text>`;
  const g=L[view];for(let v=g[1],i=0;v<=g[2];v+=g[3],i++)if(i%(g[4]==='km'?2:4)===0)o+=`<text class="m" x="${x(v)}" y="${H-22}" text-anchor="${v===g[2]?'end':'middle'}">${v}</text>`;
@@ -99,7 +99,7 @@ function enter(k,e){const v=Number(e.value);if(e.value===''||!isFinite(v)||v<0||
 function fill(){const i=city($('c1').value),a=city($('d1').value),b=city($('d2').value);$('cmp').disabled=$('ct1').disabled=!i;if(i){$('cmp').value=mp(P,i);$('ct1').value=tier(P,i)}else $('cmp').value='';$('dk').disabled=!a||!b||a===b;$('dk').value=a&&b&&a!==b?+dist(P,a,b).toFixed(1):''}
 function draw(){const r=R.get(key(P)),z=limits(P);chips(z);$('q').value=P.q;$('l').value=l;const g=L[l],v=get(P,l);$('sl').min=g[1];$('sl').max=g[2];$('sl').step=g[3];$('sl').value=v??75;
  $('lab').textContent=v===null?`${g[0]}: not the same now`:`${g[0]}: ${show(v)} ${g[4]}${v===get(B,l)?' (case)':''}`;$('ex').value=v??'';$('ex').className=z&&z.H[l]?'hot':'';
- $('need').className='card'+(r||live?(err?' show':''):' show');$('need').textContent=err||'These values do not have a saved AMPL run yet. Press "Open the AMPL notebook", run all cells, and change the values on the dashboard inside the notebook. AMPL then solves every change. "Copy link to these values" carries them over.';
+ $('need').className='card'+(r||live?(err?' show':''):' show');$('need').textContent=err||'These values do not have a saved AMPL run yet. They can be solved in the AMPL notebook linked in our assignment document. "Copy link to these values" carries them over.';
  const S=new Set(r?near(P,r.f,P.rs):[]),T=ids.reduce((a,i)=>a+mp(P,i),0),wait=busy?'Solving':'Not solved';
  $('kpi').innerHTML=[['Minimum number of FFCs',r?r.n:wait,'question 3('+P.q[1]+')'],['Cities with same day delivery',r?S.size:'-','of 486 cities'],['Demand with same day delivery',r?f(100*[...S].reduce((a,i)=>a+mp(P,i),0)/T,1)+'%':'-','of total demand potential']].map(k=>`<div class="card k"><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
  map(r,S);line();vals(z);$('why').textContent=why(z);
@@ -110,7 +110,7 @@ function set(Q){P=Q;const k=key(P);try{history.replaceState(null,'',k==='3a|'?lo
 // ---- link to the AMPL notebook. The page sends the values, AMPL in the notebook sends the FFC cities back.
 const wait={};let no=0;const ask=(batch,main)=>new Promise((ok,bad)=>{wait[++no]={ok,bad};parent.postMessage({type:'paaib-solve',id:no,batch,main},'*')});
 addEventListener('message',e=>{if(e.source!==parent||parent===window||!e.data)return;const m=e.data;
- if(m.type==='paaib-ready'&&!live){live=true;$('mode').textContent='Connected to AMPL ('+String(m.solver).slice(0,20)+')';$('mode').className='tag on';$('colab').style.display='none';solve()}
+ if(m.type==='paaib-ready'&&!live){live=true;$('mode').textContent='Connected to AMPL ('+String(m.solver).slice(0,20)+')';$('mode').className='tag on';solve()}
  if(m.type==='paaib-result'&&wait[m.id]){m.error?wait[m.id].bad(m.error):wait[m.id].ok(m.results);delete wait[m.id]}});
 async function solve(){const g=++gen;if(!live)return;const go=async(Q,main)=>{if(!R.has(key(Q))){const[r]=await ask([Q],main);R.set(key(Q),r)}return g===gen};
  try{if(!R.has(key(P))){busy=true;draw();await new Promise(r=>setTimeout(r,250));if(g!==gen||!await go(copy(P),true))return;busy=false;err='';draw()}

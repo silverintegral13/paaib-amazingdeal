@@ -26,6 +26,17 @@ for {q in {"gurobi"}} {
 }
 close;
 
+reset; model Q2_3a_method2.mod; data AmazingDeal.dat;
+param lp_bound;
+option gurobi_options 'mipgap=0'; option cplex_options 'mipgap=0'; option highs_options 'mip:gap=0';
+option solver gurobi; option relax_integrality 1; solve > log_compare.tmp; let lp_bound := Num_FFC; option relax_integrality 0;
+for {q in {"gurobi","cplex","highs"}} {
+    option solver (q); solve > log_compare.tmp;
+    printf "%-34s %-8s %10d %12d %8d %12.4f\n", "3(a) second method, without U", q, _nvars, _ncons, Num_FFC, lp_bound >> Q2_compare_output.txt;
+    printf "3(a) second method, without U,%s,%d,%d,%d,%.6f\n", q, _nvars, _ncons, Num_FFC, lp_bound >> csv/compare.csv;
+}
+close;
+
 reset; model Q2_3b.mod; data AmazingDeal.dat;
 param lp_bound;
 option gurobi_options 'mipgap=0'; option cplex_options 'mipgap=0'; option highs_options 'mip:gap=0';
