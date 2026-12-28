@@ -1,57 +1,81 @@
-# What-if runs: same day range, share of cities, and rounding of the shares.
+#What-if runs: changes the same day range, the share of cities and the rounding, and solves again
 option solver_msg 0;
+#Headings of the output file and the csv files
 printf "%-4s %-10s %8s %6s %s\n", "q", "changed", "value", "FFCs", "result" > Q2_sweep_output.txt;
 printf "question,lever,value,ffc,result\n" > csv/sweep.csv;
 printf "question,lever,value,city,ffc\n" > csv/sweep_plan.csv;
 close;
 
-reset; model Q2_3a.mod; data AmazingDeal.dat;
-option solver gurobi; option gurobi_options 'mipgap=0';
-param Base_R; param Base_S{TIERS}; let Base_R := R_SDD; let {t in TIERS} Base_S[t] := SHARE[t];
+#Question 3(a)
+reset;
+model Q2_3a.mod;
+data AmazingDeal.dat;
+option solver gurobi;
+option gurobi_options 'mipgap=0';
+#Keep the case values, so that they can be put back
+param Base_R;
+param Base_S{TIERS};
+let Base_R := R_SDD;
+let {t in TIERS} Base_S[t] := SHARE[t];
+#Same day range from 50 to 400 km
 for {r in 50..400 by 25} {
-    let R_SDD := r; solve > log_sweep.tmp;
+    let R_SDD := r;
+    solve > log_sweep.tmp;
     printf "3%s   %-10s %8g %6d %s\n", "a", "range_km", r, Num_FFC, solve_result >> Q2_sweep_output.txt;
     printf "3a,range,%g,%d,%s\n", r, Num_FFC, solve_result >> csv/sweep.csv;
-    # cities with same day delivery; ffc = 1 if the city also has an FFC
+    #Cities with same day delivery (ffc = 1 if the city also has an FFC)
     printf {i in I: sum{j in I} S[i,j]*x[j] >= 0.5} "3a,range,%g,%d,%d\n", r, i, round(x[i]) >> csv/sweep_plan.csv;
 }
 let R_SDD := Base_R;
+#Same share in all three tiers, from 0% to 100%
 for {p in 0..100 by 5} {
-    let {t in TIERS} SHARE[t] := p/100; solve > log_sweep.tmp;
+    let {t in TIERS} SHARE[t] := p/100;
+    solve > log_sweep.tmp;
     printf "3%s   %-10s %8g %6d %s\n", "a", "share_pct", p, Num_FFC, solve_result >> Q2_sweep_output.txt;
     printf "3a,share,%g,%d,%s\n", p, Num_FFC, solve_result >> csv/sweep.csv;
-    # cities with same day delivery; ffc = 1 if the city also has an FFC
+    #Cities with same day delivery (ffc = 1 if the city also has an FFC)
     printf {i in I: sum{j in I} S[i,j]*x[j] >= 0.5} "3a,share,%g,%d,%d\n", p, i, round(x[i]) >> csv/sweep_plan.csv;
 }
-# case shares again, but rounded down
+#Case shares again, but rounded down
 let {t in TIERS} SHARE[t] := floor(Base_S[t]*card(MEMBERS[t]) + 1e-9)/card(MEMBERS[t]);
 solve > log_sweep.tmp;
 printf "3%s   %-10s %8s %6d %s\n", "a", "rounding", "down", Num_FFC, solve_result >> Q2_sweep_output.txt;
 printf "3a,round_down,0,%d,%s\n", Num_FFC, solve_result >> csv/sweep.csv;
 close;
 
-reset; model Q2_3b.mod; data AmazingDeal.dat;
-option solver gurobi; option gurobi_options 'mipgap=0';
-param Base_R; param Base_S{TIERS}; let Base_R := R_SDD; let {t in TIERS} Base_S[t] := SHARE[t];
+#Question 3(b)
+reset;
+model Q2_3b.mod;
+data AmazingDeal.dat;
+option solver gurobi;
+option gurobi_options 'mipgap=0';
+#Keep the case values, so that they can be put back
+param Base_R;
+param Base_S{TIERS};
+let Base_R := R_SDD;
+let {t in TIERS} Base_S[t] := SHARE[t];
+#Same day range from 50 to 400 km
 for {r in 50..400 by 25} {
-    let R_SDD := r; solve > log_sweep.tmp;
+    let R_SDD := r;
+    solve > log_sweep.tmp;
     printf "3%s   %-10s %8g %6d %s\n", "b", "range_km", r, Num_FFC, solve_result >> Q2_sweep_output.txt;
     printf "3b,range,%g,%d,%s\n", r, Num_FFC, solve_result >> csv/sweep.csv;
-    # cities with same day delivery; ffc = 1 if the city also has an FFC
+    #Cities with same day delivery (ffc = 1 if the city also has an FFC)
     printf {i in I: sum{j in I} S[i,j]*x[j] >= 0.5} "3b,range,%g,%d,%d\n", r, i, round(x[i]) >> csv/sweep_plan.csv;
 }
 let R_SDD := Base_R;
+#Same share in all three tiers, from 0% to 100%
 for {p in 0..100 by 5} {
-    let {t in TIERS} SHARE[t] := p/100; solve > log_sweep.tmp;
+    let {t in TIERS} SHARE[t] := p/100;
+    solve > log_sweep.tmp;
     printf "3%s   %-10s %8g %6d %s\n", "b", "share_pct", p, Num_FFC, solve_result >> Q2_sweep_output.txt;
     printf "3b,share,%g,%d,%s\n", p, Num_FFC, solve_result >> csv/sweep.csv;
-    # cities with same day delivery; ffc = 1 if the city also has an FFC
+    #Cities with same day delivery (ffc = 1 if the city also has an FFC)
     printf {i in I: sum{j in I} S[i,j]*x[j] >= 0.5} "3b,share,%g,%d,%d\n", p, i, round(x[i]) >> csv/sweep_plan.csv;
 }
-# case shares again, but rounded down
+#Case shares again, but rounded down
 let {t in TIERS} SHARE[t] := floor(Base_S[t]*card(MEMBERS[t]) + 1e-9)/card(MEMBERS[t]);
 solve > log_sweep.tmp;
 printf "3%s   %-10s %8s %6d %s\n", "b", "rounding", "down", Num_FFC, solve_result >> Q2_sweep_output.txt;
 printf "3b,round_down,0,%d,%s\n", Num_FFC, solve_result >> csv/sweep.csv;
 close;
-shell "rm -f log_sweep.tmp";

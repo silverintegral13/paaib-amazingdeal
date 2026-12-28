@@ -1,12 +1,16 @@
+#Solves question 3(a), first method
 reset;
 model Q2_3a.mod;
 data AmazingDeal.dat;
 option solver gurobi;
+#Solve to proven optimality
 option gurobi_options 'mipgap=0';
 option solver_msg 0;
 
+#Solve and write the answer to the output file
 solve > Q2_3a_output.txt;
 
+#Cities covered and demand covered, worked out from the solution
 param Same_Day_Cities{t in TIERS} := card({i in MEMBERS[t]: sum{j in I} S[i,j]*x[j].val >= 0.5});
 param Same_Day_All := card({i in I: sum{j in I} S[i,j]*x[j].val >= 0.5});
 param Same_Day_Demand := 100 * (sum{i in I: sum{j in I} S[i,j]*x[j].val >= 0.5} MP[i]) / (sum{i in I} MP[i]);
@@ -23,15 +27,17 @@ printf "\nCities with next day delivery: %d of %d\n", Next_Day_All, NC > Q2_3a_o
 printf "Cities with same day delivery (any tier): %d\n", Same_Day_All > Q2_3a_output.txt;
 printf "Share of demand potential with same day delivery: %.1f%%\n\n", Same_Day_Demand > Q2_3a_output.txt;
 
+#List of the FFC cities
 print "FFC locations" > Q2_3a_output.txt;
 printf {j in I: x[j] > 0.5} "%4d  %-45s %s\n", j, NAME[j], TIER[j] > Q2_3a_output.txt;
 
 print "" > Q2_3a_output.txt;
+#Top cities that must get same day delivery
 print "Cities that must get same day delivery (top cities of each tier)" > Q2_3a_output.txt;
 printf {i in MUST} "%4d  %-45s %s\n", i, NAME[i], TIER[i] > Q2_3a_output.txt;
 close Q2_3a_output.txt;
 
-# same results as csv files, used by the Python charts
+#Same results as csv files, used by the Python charts
 printf "question,ffc,ndd_cities,sdd_cities,sdd_demand_pct\n3a,%d,%d,%d,%.4f\n", Num_FFC, Next_Day_All, Same_Day_All, Same_Day_Demand > csv/summary_3a.csv;
 printf "tier,cities,share,needed,covered\n" > csv/tiers_3a.csv;
 printf {t in TIERS} "%s,%d,%g,%d,%d\n", t, card(MEMBERS[t]), SHARE[t], NEED[t], Same_Day_Cities[t] > csv/tiers_3a.csv;

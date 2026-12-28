@@ -1,3 +1,4 @@
 Made-up test data: 6 cities
 3(a): solved, 2 FFCs
+3(a) second method: solved, 2 FFCs
 3(b): solved, 2 FFCs

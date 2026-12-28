@@ -1,12 +1,24 @@
-# Runs all three models, unchanged, on a small made-up data set.
+#Solves all three models, without any change, on made-up data of a different size
 option solver_msg 0;
-reset; model Q2_3a.mod; data test_data.dat; option solver gurobi; solve > log_generic_test.tmp;
+#3(a) first method
+reset;
+model Q2_3a.mod;
+data test_data.dat;
+option solver gurobi;
+solve > log_generic_test.tmp;
 printf "Made-up test data: 6 cities\n3(a): %s, %d FFCs\n", solve_result, Num_FFC > Q2_generic_test_output.txt;
 close;
-reset; model Q2_3a_method2.mod; data test_data.dat; solve > log_generic_test.tmp;
+#3(a) second method
+reset;
+model Q2_3a_method2.mod;
+data test_data.dat;
+solve > log_generic_test.tmp;
 printf "3(a) second method: %s, %d FFCs\n", solve_result, Num_FFC >> Q2_generic_test_output.txt;
 close;
-reset; model Q2_3b.mod; data test_data.dat; solve > log_generic_test.tmp;
+#3(b)
+reset;
+model Q2_3b.mod;
+data test_data.dat;
+solve > log_generic_test.tmp;
 printf "3(b): %s, %d FFCs\n", solve_result, Num_FFC >> Q2_generic_test_output.txt;
 close;
-shell "rm -f log_generic_test.tmp";

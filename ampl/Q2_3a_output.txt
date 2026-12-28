@@ -1,4 +1,4 @@
-Gurobi 14.0.0:   mip:gap = 0
+Gurobi 13.0.3:   mip:gap = 0
 
 Case question 3(a): minimum number of FFCs
 solve_result = solved
@@ -13,20 +13,20 @@ Tier 1     42   32   35
 Tier 2     45   32   36
 
 Cities with next day delivery: 486 of 486
-Cities with same day delivery (any tier): 230
-Share of demand potential with same day delivery: 78.0%
+Cities with same day delivery (any tier): 224
+Share of demand potential with same day delivery: 77.5%
 
 FFC locations
   14  Indore, Madhya Pradesh                        Tier 1
   25  Nashik, Maharashtra                           Tier 1
   36  Dhanbad, Jharkhand                            Tier 1
   37  Guwahati, Assam                               Tier 1
-  50  Solapur, Maharashtra                          Tier 2
   57  Bhubaneswar, Odisha                           Tier 2
-  59  Tiruchirappalli, Tamil Nadu                   Tier 2
+  60  Salem, Tamil Nadu                             Tier 2
   66  Bikaner, Rajasthan                            Tier 2
   68  Warangal, Andhra Pradesh                      Tier 2
   93  Belgaum, Karnataka                            Tier 2
+  99  Gaya, Bihar                                   Tier 3
  107  Bokaro, Jharkhand                             Tier 3
  109  Kollam, Kerala                                Tier 3
  118  Thrissur, Kerala                              Tier 3
@@ -35,26 +35,26 @@ FFC locations
  155  Hapur, Uttar Pradesh                          Tier 3
  168  Tiruvottiyur, Tamil Nadu                      Tier 3
  189  Vizianagaram, Andhra Pradesh                  Tier 3
- 204  Gandhinagar, Gujarat                          Tier 3
+ 196  Thanjavur, Tamil Nadu                         Tier 3
  211  Secunderabad, Andhra Pradesh                  Tier 3
  223  Panvel, Maharashtra                           Tier 3
  241  Unnao, Uttar Pradesh                          Tier 3
  246  Bharuch, Gujarat                              Tier 3
+ 249  Machilipatnam, Andhra Pradesh                 Tier 3
  262  Tonk, Rajasthan                               Tier 3
- 269  Erode, Tamil Nadu                             Tier 3
+ 272  Vidisha, Madhya Pradesh                       Tier 3
  283  Moga, Punjab                                  Tier 3
  321  Mandya, Karnataka                             Tier 3
  332  Botad, Gujarat                                Tier 3
  352  Anantnag, Jammu and Kashmir                   Tier 3
  357  Roorkee, Uttarakhand                          Tier 3
- 382  Narasaraopet, Andhra Pradesh                  Tier 3
  403  Azamgarh, Uttar Pradesh                       Tier 3
+ 410  Osmanabad, Maharashtra                        Tier 3
  423  Port Blair, Andaman and Nicobar Islands       Tier 3
  428  Dhamtari, Chhattisgarh                        Tier 3
  437  Wardha, Maharashtra                           Tier 3
- 446  Buxar, Bihar                                  Tier 3
  447  Kasganj, Uttar Pradesh                        Tier 3
- 477  Itarsi, Madhya Pradesh                        Tier 3
+ 461  Khambhat, Gujarat                             Tier 3
 
 Cities that must get same day delivery (top cities of each tier)
    1  New Delhi, Delhi                              Metros

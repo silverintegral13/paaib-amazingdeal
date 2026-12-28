@@ -10,7 +10,7 @@ city,name,tier,demand,ffc,same_day,required
 9,"Pune, Maharashtra",Tier 1,2162356.3482,0,1,1
 10,"Jaipur, Rajasthan",Tier 1,2123277.6190,0,1,1
 11,"Lucknow, Uttar Pradesh",Tier 1,1934397.0946,0,1,1
-12,"Kanpur, Uttar Pradesh",Tier 1,1830187.1501,0,1,1
+12,"Kanpur, Uttar Pradesh",Tier 1,1830187.1501,1,1,1
 13,"Nagpur, Maharashtra",Tier 1,1628280.3826,0,1,1
 14,"Indore, Madhya Pradesh",Tier 1,1367755.5214,0,1,1
 15,"Thane, Maharashtra",Tier 1,1276571.8200,0,1,1
@@ -41,8 +41,8 @@ city,name,tier,demand,ffc,same_day,required
 40,"Haora, West Bengal",Tier 1,749008.9760,0,1,1
 41,"Coimbatore, Tamil Nadu",Tier 1,735982.7330,0,1,1
 42,"Vijayawada, Andhra Pradesh",Tier 1,729469.6114,0,1,1
-43,"Gwalior, Madhya Pradesh",Tier 1,722956.4899,0,1,1
-44,"Raipur, Chhattisgarh",Tier 1,722956.4899,1,1,1
+43,"Gwalior, Madhya Pradesh",Tier 1,722956.4899,1,1,1
+44,"Raipur, Chhattisgarh",Tier 1,722956.4899,0,1,1
 45,"Jabalpur, Madhya Pradesh",Tier 1,709930.2468,0,0,0
 46,"Jodhpur, Rajasthan",Tier 1,709930.2468,0,0,0
 47,"Kota, Rajasthan",Tier 1,696904.0038,0,0,0
@@ -55,10 +55,10 @@ city,name,tier,demand,ffc,same_day,required
 54,"Mysore, Karnataka",Tier 2,596798.9609,0,1,1
 55,"Panjim, Goa",Tier 2,580971.2884,0,1,1
 56,"Jalandhar, Punjab",Tier 2,577568.0599,0,1,1
-57,"Bhubaneswar, Odisha",Tier 2,569875.6995,0,1,1
+57,"Bhubaneswar, Odisha",Tier 2,569875.6995,1,1,1
 58,"Mira-Bhayandar, Maharashtra",Tier 2,562183.3391,0,1,1
 59,"Tiruchirappalli, Tamil Nadu",Tier 2,560901.2790,0,0,0
-60,"Salem, Tamil Nadu",Tier 2,559619.2190,0,1,1
+60,"Salem, Tamil Nadu",Tier 2,559619.2190,0,0,0
 61,"Trivandrum, Kerala",Tier 2,531413.8975,0,0,0
 62,"Bhiwandi, Maharashtra",Tier 2,490387.9754,0,1,1
 63,"Saharanpur, Uttar Pradesh",Tier 2,483977.6751,0,1,1
@@ -68,11 +68,11 @@ city,name,tier,demand,ffc,same_day,required
 67,"Guntur, Andhra Pradesh",Tier 2,439105.5727,0,0,0
 68,"Warangal, Andhra Pradesh",Tier 2,436541.4526,0,1,1
 69,"Amravati, Maharashtra",Tier 2,426284.9721,0,1,1
-70,"Kochi, Kerala",Tier 2,418592.6117,0,0,0
+70,"Kochi, Kerala",Tier 2,418592.6117,0,1,1
 71,"Jamshedpur, Jharkhand",Tier 2,416669.5216,0,1,1
 72,"Bhilai, Chhattisgarh",Tier 2,416028.4915,0,1,1
 73,"Ferozabad, Uttar Pradesh",Tier 2,410259.2212,0,1,1
-74,"Cuttack, Odisha",Tier 2,399361.7107,1,1,1
+74,"Cuttack, Odisha",Tier 2,399361.7107,0,1,1
 75,"Bhavnagar, Gujarat",Tier 2,398720.6806,0,1,1
 76,"Dehradun, Uttarakhand",Tier 2,396156.5605,0,1,1
 77,"Durgapur, West Bengal",Tier 2,377566.6896,0,1,1
@@ -87,18 +87,18 @@ city,name,tier,demand,ffc,same_day,required
 86,"Nellore, Andhra Pradesh",Tier 2,348079.3080,0,0,0
 87,"Ujjain, Madhya Pradesh",Tier 2,341027.9777,0,1,1
 88,"Jammu, Jammu and Kashmir",Tier 2,339104.8876,0,0,0
-89,"Ambattur, Tamil Nadu",Tier 2,337181.7975,0,1,1
-90,"Jhansi, Uttar Pradesh",Tier 2,335899.7374,1,1,1
+89,"Ambattur, Tamil Nadu",Tier 2,337181.7975,1,1,1
+90,"Jhansi, Uttar Pradesh",Tier 2,335899.7374,0,1,1
 91,"Sangli, Maharashtra",Tier 2,330771.4971,0,0,0
 92,"Maheshtala, West Bengal",Tier 2,328207.3770,0,1,1
 93,"Belgaum, Karnataka",Tier 2,324361.1968,1,1,1
 94,"Malegaon, Maharashtra",Tier 3,294010.9885,0,0,0
-95,"Kozhikode, Kerala",Tier 3,288708.1851,0,0,0
+95,"Kozhikode, Kerala",Tier 3,288708.1851,0,1,0
 96,"Tirunelveli, Tamil Nadu",Tier 3,288118.9847,0,0,0
 97,"Jalgaon, Maharashtra",Tier 3,284583.7824,0,0,0
 98,"Rajpur Sonarpur, West Bengal",Tier 3,284583.7824,0,0,0
 99,"Gaya, Bihar",Tier 3,283994.5820,0,0,0
-100,"Tirupur, Tamil Nadu",Tier 3,276924.1775,0,1,0
+100,"Tirupur, Tamil Nadu",Tier 3,276924.1775,0,0,0
 101,"Kurnool, Andhra Pradesh",Tier 3,268086.1718,0,0,0
 102,"Davanagere, Karnataka",Tier 3,263961.7692,0,0,0
 103,"Agartala, Tripura",Tier 3,260426.5669,0,0,0
@@ -116,7 +116,7 @@ city,name,tier,demand,ffc,same_day,required
 115,"Avadi, Tamil Nadu",Tier 3,223896.1435,0,1,0
 116,"Brahmapur, Odisha",Tier 3,223896.1435,0,0,0
 117,"Kadapa, Andhra Pradesh",Tier 3,223306.9431,0,0,0
-118,"Thrissur, Kerala",Tier 3,223306.9431,0,0,0
+118,"Thrissur, Kerala",Tier 3,223306.9431,1,1,0
 119,"Korba, Chhattisgarh",Tier 3,222717.7428,0,0,0
 120,"Bhilwara, Rajasthan",Tier 3,221539.3420,0,0,0
 121,"Muzaffarpur, Bihar",Tier 3,220360.9413,0,0,0
@@ -139,7 +139,7 @@ city,name,tier,demand,ffc,same_day,required
 138,"Kakinada, Andhra Pradesh",Tier 3,189133.3212,0,0,0
 139,"Parbhani, Maharashtra",Tier 3,186776.5197,0,0,0
 140,"Darbhanga, Bihar",Tier 3,186187.3193,0,0,0
-141,"Ozhukarai, Puducherry",Tier 3,186187.3193,0,1,0
+141,"Ozhukarai, Puducherry",Tier 3,186187.3193,0,0,0
 142,"Tumkur, Karnataka",Tier 3,186187.3193,0,1,0
 143,"Panipat, Haryana",Tier 3,185598.1190,0,1,0
 144,"Bally, West Bengal",Tier 3,185008.9186,0,0,0
@@ -210,13 +210,13 @@ city,name,tier,demand,ffc,same_day,required
 209,"Dindigul, Tamil Nadu",Tier 3,126678.0812,0,0,0
 210,"Nandyal, Andhra Pradesh",Tier 3,126678.0812,0,0,0
 211,"Secunderabad, Andhra Pradesh",Tier 3,126678.0812,0,0,0
-212,"Morena, Madhya Pradesh",Tier 3,126088.8808,0,0,0
+212,"Morena, Madhya Pradesh",Tier 3,126088.8808,0,1,0
 213,"Haldia, West Bengal",Tier 3,124910.4801,0,0,0
 214,"Khora, Uttar Pradesh",Tier 3,124910.4801,0,1,0
 215,"Puri, Odisha",Tier 3,124910.4801,0,1,0
 216,"Ambala, Haryana",Tier 3,123732.0793,0,1,0
 217,"Chapra, Bihar",Tier 3,122553.6786,0,0,0
-218,"Bhind, Madhya Pradesh",Tier 3,121964.4782,0,0,0
+218,"Bhind, Madhya Pradesh",Tier 3,121964.4782,0,1,0
 219,"Amroha, Uttar Pradesh",Tier 3,121375.2778,0,1,0
 220,"Anand, Gujarat",Tier 3,121375.2778,0,1,0
 221,"Fatehpur, Uttar Pradesh",Tier 3,121375.2778,0,1,0
@@ -229,7 +229,7 @@ city,name,tier,demand,ffc,same_day,required
 228,"Khandwa, Madhya Pradesh",Tier 3,115483.2740,0,0,0
 229,"Tambaram, Tamil Nadu",Tier 3,115483.2740,0,1,0
 230,"Vapi, Gujarat",Tier 3,115483.2740,0,0,0
-231,"Vellore, Tamil Nadu",Tier 3,115483.2740,0,1,0
+231,"Vellore, Tamil Nadu",Tier 3,115483.2740,0,0,0
 232,"Orai, Uttar Pradesh",Tier 3,114894.0736,0,0,0
 233,"Khammam, Andhra Pradesh",Tier 3,114304.8733,1,1,0
 234,"Bahraich, Uttar Pradesh",Tier 3,113715.6729,0,0,0
@@ -238,15 +238,15 @@ city,name,tier,demand,ffc,same_day,required
 237,"Raiganj, West Bengal",Tier 3,112537.2721,0,0,0
 238,"Sambalpur, Odisha",Tier 3,112537.2721,0,0,0
 239,"Silchar, Assam",Tier 3,111358.8714,0,0,0
-240,"Shivpuri, Madhya Pradesh",Tier 3,110769.6710,0,1,0
-241,"Unnao, Uttar Pradesh",Tier 3,110769.6710,1,1,0
+240,"Shivpuri, Madhya Pradesh",Tier 3,110769.6710,0,0,0
+241,"Unnao, Uttar Pradesh",Tier 3,110769.6710,0,1,0
 242,"Chinsurah, West Bengal",Tier 3,109591.2702,0,1,0
 243,"Sirsa, Haryana",Tier 3,109591.2702,0,0,0
 244,"Sitapur, Uttar Pradesh",Tier 3,109002.0699,0,0,0
 245,"Surendranagar Dudhrej, Gujarat",Tier 3,109002.0699,0,0,0
 246,"Bharuch, Gujarat",Tier 3,107823.6691,0,1,0
 247,"Alandur, Tamil Nadu",Tier 3,107234.4687,0,1,0
-248,"Kanchipuram, Tamil Nadu",Tier 3,107234.4687,1,1,0
+248,"Kanchipuram, Tamil Nadu",Tier 3,107234.4687,0,1,0
 249,"Machilipatnam, Andhra Pradesh",Tier 3,106645.2684,0,0,0
 250,"Medinipur, West Bengal",Tier 3,106056.0680,0,0,0
 251,"Proddatur, Andhra Pradesh",Tier 3,106056.0680,0,0,0
@@ -262,12 +262,12 @@ city,name,tier,demand,ffc,same_day,required
 261,"Tenali, Andhra Pradesh",Tier 3,101931.6653,0,0,0
 262,"Tonk, Rajasthan",Tier 3,101931.6653,0,0,0
 263,"S.A.S. Nagar Mohali, Punjab",Tier 3,100164.0642,0,1,0
-264,"Rajnandgaon, Chhattisgarh",Tier 3,99574.8638,0,1,0
-265,"Chittoor, Andhra Pradesh",Tier 3,98396.4631,0,1,0
+264,"Rajnandgaon, Chhattisgarh",Tier 3,99574.8638,1,1,0
+265,"Chittoor, Andhra Pradesh",Tier 3,98396.4631,0,0,0
 266,"Haldwani, Uttarakhand",Tier 3,97807.2627,0,0,0
 267,"Navsari, Gujarat",Tier 3,97807.2627,0,0,0
 268,"Budaun, Uttar Pradesh",Tier 3,96628.8619,0,1,0
-269,"Erode, Tamil Nadu",Tier 3,96628.8619,1,1,0
+269,"Erode, Tamil Nadu",Tier 3,96628.8619,0,0,0
 270,"Krishnanagar, West Bengal",Tier 3,96628.8619,0,1,0
 271,"Saharsa, Bihar",Tier 3,96628.8619,0,0,0
 272,"Vidisha, Madhya Pradesh",Tier 3,96628.8619,0,0,0
@@ -299,23 +299,23 @@ city,name,tier,demand,ffc,same_day,required
 298,"Godhra, Gujarat",Tier 3,88969.2570,0,0,0
 299,"Jamuria, West Bengal",Tier 3,88969.2570,0,1,0
 300,"Shillong, Meghalaya",Tier 3,88969.2570,0,1,0
-301,"Tiruvannamalai, Tamil Nadu",Tier 3,88969.2570,0,1,0
-302,"Palakkad, Kerala",Tier 3,87790.8563,0,0,0
+301,"Tiruvannamalai, Tamil Nadu",Tier 3,88969.2570,0,0,0
+302,"Palakkad, Kerala",Tier 3,87790.8563,0,1,0
 303,"Kolar, Karnataka",Tier 3,87201.6559,0,0,0
-304,"Mandsaur, Madhya Pradesh",Tier 3,87201.6559,0,0,0
+304,"Mandsaur, Madhya Pradesh",Tier 3,87201.6559,0,1,0
 305,"Raigarh, Chhattisgarh",Tier 3,87201.6559,0,0,0
 306,"Madanapalle, Andhra Pradesh",Tier 3,86612.4555,0,0,0
 307,"Nalgonda, Andhra Pradesh",Tier 3,86612.4555,0,1,0
-308,"Gondiya, Maharashtra",Tier 3,86023.2551,0,0,0
+308,"Gondiya, Maharashtra",Tier 3,86023.2551,0,1,0
 309,"Bankura, West Bengal",Tier 3,85434.0548,0,1,0
 310,"Chitradurga, Karnataka",Tier 3,85434.0548,0,0,0
 311,"Dehri, Bihar",Tier 3,85434.0548,0,0,0
 312,"Modinagar, Uttar Pradesh",Tier 3,85434.0548,0,1,0
 313,"Bhimavaram, Andhra Pradesh",Tier 3,84844.8544,0,0,0
 314,"Kumbakonam, Tamil Nadu",Tier 3,84844.8544,0,0,0
-315,"Malappuram, Kerala",Tier 3,84844.8544,0,0,0
+315,"Malappuram, Kerala",Tier 3,84844.8544,0,1,0
 316,"Chhindwara, Madhya Pradesh",Tier 3,83077.2533,0,0,0
-317,"Manjeri, Kerala",Tier 3,83077.2533,0,0,0
+317,"Manjeri, Kerala",Tier 3,83077.2533,0,1,0
 318,"Dibrugarh, Assam",Tier 3,82488.0529,0,0,0
 319,"Hassan, Karnataka",Tier 3,82488.0529,0,0,0
 320,"Malerkotla, Punjab",Tier 3,82488.0529,0,1,0
@@ -323,7 +323,7 @@ city,name,tier,demand,ffc,same_day,required
 322,"Siwan, Bihar",Tier 3,82488.0529,0,0,0
 323,"Bettiah, Bihar",Tier 3,81898.8525,0,0,0
 324,"Chhatarpur, Madhya Pradesh",Tier 3,81898.8525,0,0,0
-325,"Lalitpur, Uttar Pradesh",Tier 3,81898.8525,0,1,0
+325,"Lalitpur, Uttar Pradesh",Tier 3,81898.8525,0,0,0
 326,"Dimapur, Nagaland",Tier 3,81309.6521,0,0,0
 327,"Hazaribag, Jharkhand",Tier 3,81309.6521,0,1,0
 328,"Jagdalpur, Chhattisgarh",Tier 3,81309.6521,0,0,0
@@ -336,7 +336,7 @@ city,name,tier,demand,ffc,same_day,required
 335,"Nabadwip, West Bengal",Tier 3,80131.2514,0,1,0
 336,"Pithampur, Madhya Pradesh",Tier 3,80131.2514,0,1,0
 337,"Rajapalayam, Tamil Nadu",Tier 3,80131.2514,0,0,0
-338,"Dhaulpur, Rajasthan",Tier 3,79542.0510,0,0,0
+338,"Dhaulpur, Rajasthan",Tier 3,79542.0510,0,1,0
 339,"Pilibhit, Uttar Pradesh",Tier 3,79542.0510,0,0,0
 340,"Deoria, Uttar Pradesh",Tier 3,78952.8506,0,0,0
 341,"Hardoi, Uttar Pradesh",Tier 3,78952.8506,0,0,0
@@ -405,7 +405,7 @@ city,name,tier,demand,ffc,same_day,required
 404,"Bagalkot, Karnataka",Tier 3,68936.4442,0,0,0
 405,"Jehanabad, Bihar",Tier 3,68936.4442,0,0,0
 406,"Khurja, Uttar Pradesh",Tier 3,68936.4442,0,1,0
-407,"Ponnani, Kerala",Tier 3,68936.4442,0,0,0
+407,"Ponnani, Kerala",Tier 3,68936.4442,0,1,0
 408,"Rajpura, Punjab",Tier 3,68936.4442,0,1,0
 409,"Achalpur, Maharashtra",Tier 3,68347.2438,0,0,0
 410,"Osmanabad, Maharashtra",Tier 3,68347.2438,0,0,0
@@ -419,7 +419,7 @@ city,name,tier,demand,ffc,same_day,required
 418,"Sehore, Madhya Pradesh",Tier 3,67168.8431,0,0,0
 419,"Shikohabad, Uttar Pradesh",Tier 3,67168.8431,0,1,0
 420,"Sultanpur, Uttar Pradesh",Tier 3,67168.8431,0,1,0
-421,"Bhadrak, Odisha",Tier 3,66579.6427,0,1,0
+421,"Bhadrak, Odisha",Tier 3,66579.6427,0,0,0
 422,"Miryalaguda, Andhra Pradesh",Tier 3,66579.6427,0,1,0
 423,"Port Blair, Andaman and Nicobar Islands",Tier 3,66579.6427,1,1,0
 424,"Shamli, Uttar Pradesh",Tier 3,66579.6427,0,1,0
@@ -428,7 +428,7 @@ city,name,tier,demand,ffc,same_day,required
 427,"Bijnor, Uttar Pradesh",Tier 3,65990.4423,0,1,0
 428,"Dhamtari, Chhattisgarh",Tier 3,65990.4423,0,1,0
 429,"Karaikkudi, Tamil Nadu",Tier 3,65990.4423,0,0,0
-430,"Khargone, Madhya Pradesh",Tier 3,65990.4423,0,1,0
+430,"Khargone, Madhya Pradesh",Tier 3,65990.4423,0,0,0
 431,"Kishanganj, Bihar",Tier 3,65990.4423,0,0,0
 432,"Palwal, Haryana",Tier 3,65990.4423,0,1,0
 433,"Yemmiganur, Andhra Pradesh",Tier 3,65990.4423,0,0,0
@@ -460,7 +460,7 @@ city,name,tier,demand,ffc,same_day,required
 459,"Hinganghat, Maharashtra",Tier 3,62455.2400,0,1,0
 460,"Kavali, Andhra Pradesh",Tier 3,62455.2400,0,0,0
 461,"Khambhat, Gujarat",Tier 3,62455.2400,1,1,0
-462,"Banswara, Rajasthan",Tier 3,61866.0397,0,0,0
+462,"Banswara, Rajasthan",Tier 3,61866.0397,0,1,0
 463,"Nagapattinam, Tamil Nadu",Tier 3,61866.0397,0,0,0
 464,"Tadepalligudem, Andhra Pradesh",Tier 3,61866.0397,0,0,0
 465,"Barmer, Rajasthan",Tier 3,61276.8393,0,0,0
@@ -469,7 +469,7 @@ city,name,tier,demand,ffc,same_day,required
 468,"Tanda, Uttar Pradesh",Tier 3,61276.8393,0,1,0
 469,"Balangir, Odisha",Tier 3,60687.6389,0,0,0
 470,"Chalisgaon, Maharashtra",Tier 3,60687.6389,0,0,0
-471,"Nagda, Madhya Pradesh",Tier 3,60687.6389,0,1,0
+471,"Nagda, Madhya Pradesh",Tier 3,60687.6389,1,1,0
 472,"Sujangarh, Rajasthan",Tier 3,60687.6389,0,0,0
 473,"Viluppuram, Tamil Nadu",Tier 3,60687.6389,0,0,0
 474,"Amalner, Maharashtra",Tier 3,60098.4385,0,0,0
@@ -479,9 +479,9 @@ city,name,tier,demand,ffc,same_day,required
 478,"Jharsuguda, Odisha",Tier 3,60098.4385,0,0,0
 479,"Pandharpur, Maharashtra",Tier 3,60098.4385,0,0,0
 480,"Dankuni, West Bengal",Tier 3,59509.2381,0,1,0
-481,"Dhar, Madhya Pradesh",Tier 3,59509.2381,1,1,0
+481,"Dhar, Madhya Pradesh",Tier 3,59509.2381,0,1,0
 482,"Kot Kapura, Punjab",Tier 3,59509.2381,0,1,0
 483,"Kovilpatti, Tamil Nadu",Tier 3,59509.2381,0,0,0
-484,"Tiruchengode, Tamil Nadu",Tier 3,59509.2381,0,1,0
+484,"Tiruchengode, Tamil Nadu",Tier 3,59509.2381,0,0,0
 485,"Bhilai Charoda, Chhattisgarh",Tier 3,58920.0378,0,1,0
 486,"Sircilla, Andhra Pradesh",Tier 3,58920.0378,0,0,0

@@ -16,24 +16,31 @@ n = len(cities)
 cols = [k for k, v in dist[0].items() if re.fullmatch(r"\d+(\.0)?", v)][:n]
 assert [int(float(dist[0][k])) for k in cols] == [int(float(r["A"])) for r in cities] == list(range(1, n + 1))
 with open(Path(__file__).resolve().parent.parent / "AmazingDeal.dat", "w") as f:
-    f.write(f"""# AmazingDeal case data, written by python/make_data.py from the case Excel
-param NC := {n};          # number of cities
-param R_NDD := 400;       # next day range in km (8 hours at 50 km per hour)
-param R_SDD := 100;       # same day range in km (as given in the case)
+    f.write(f"""#Q2: AmazingDeal case data, used by all the Q2 models
+#Written by python/make_data.py from the case Excel
 
-# tiers that need same day coverage, and the share of cities to be covered
-set TIERS := "Metros" "Tier 1" "Tier 2";
-param SHARE :=
-"Metros"  0.80
-"Tier 1"  0.75
-"Tier 2"  0.70;
+#Number of cities
+param NC:={n};
+#Next day delivery range in km (8 hours at 50 km per hour)
+param R_NDD:=400;
+#Same day delivery range in km (as given in the case)
+param R_SDD:=100;
 
-# city name, tier and demand potential
-param:  NAME  TIER  MP :=
+#Tiers that need same day delivery
+set TIERS:= "Metros" "Tier 1" "Tier 2";
+#Share of the cities in each tier that need same day delivery
+param SHARE:=
+"Metros"\t0.80
+"Tier 1"\t0.75
+"Tier 2"\t0.70;
+
+#Name, tier and demand potential of each city
+param:
+\tNAME\tTIER\tMP:=
 """)
     for r in cities:
-        f.write(f'{int(float(r["A"]))} "{r["B"].strip()}" "{r["C"].strip()}" {float(r["D"]):.4f}\n')
-    f.write(";\n\n# distance between cities in km\nparam D: " + " ".join(str(i + 1) for i in range(n)) + " :=\n")
+        f.write(f'{int(float(r["A"]))}\t"{r["B"].strip()}"\t"{r["C"].strip()}"\t{float(r["D"]):.4f}\n')
+    f.write(";\n\n#Distance Matrix (km)\nparam D:\n\t" + "\t".join(str(i + 1) for i in range(n)) + ":=\n")
     for i, r in enumerate(dist[1:n + 1]):
-        f.write(f"{i + 1} " + " ".join(f"{float(r[k]):.4f}".rstrip("0").rstrip(".") for k in cols) + "\n")
+        f.write(f"{i + 1}\t" + "\t".join(f"{float(r[k]):.4f}".rstrip("0").rstrip(".") for k in cols) + "\n")
     f.write(";\n")

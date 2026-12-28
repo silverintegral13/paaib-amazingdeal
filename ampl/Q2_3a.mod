@@ -1,38 +1,49 @@
-# Q2, case question 3(a): the TOP cities of each tier must get same day delivery
+#Q2, case question 3(a), first method: the TOP cities of each tier must get same day delivery
 
-param NC integer > 0;                    # number of cities
-set I := 1..NC;                          # cities, also the possible FFC locations
-set TIERS;                               # tiers that need same day coverage
+#Number of cities
+param NC;
+#Cities (index i for the city served, j for a possible FFC location)
+set I:= 1..NC;
+#Tiers that need same day delivery (index t)
+set TIERS;
 
-param NAME{I} symbolic;                  # city name
-param TIER{I} symbolic;                  # tier of the city
-param MP{I} >= 0;                        # demand potential
-param D{I,I} >= 0;                       # distance in km
-param R_NDD > 0;                         # next day range in km
-param R_SDD > 0;                         # same day range in km
-param SHARE{TIERS} >= 0, <= 1;           # share of the tier's cities needing same day
+#Name of the city
+param NAME{I} symbolic;
+#Tier of the city
+param TIER{I} symbolic;
+#Demand potential of the city
+param MP{I};
+#Distance Matrix (km)
+param D{I, I};
+#Next day delivery range (km)
+param R_NDD;
+#Same day delivery range (km)
+param R_SDD;
+#Share of the cities in tier t that need same day delivery
+param SHARE{TIERS};
 
-# distance matrix turned into 1 or 0, as done in class
-param N{i in I, j in I} := if D[i,j] <= R_NDD then 1 else 0;   # 1 if an FFC in j gives city i next day delivery
-param S{i in I, j in I} := if D[i,j] <= R_SDD then 1 else 0;   # 1 if an FFC in j gives city i same day delivery
-set MEMBERS{t in TIERS} := {i in I: TIER[i] = t};
+#Distance matrix turned into 1 or 0, as done in class
+#1 if an FFC in city j gives next day delivery to city i, 0 if not
+param N{i in I, j in I}:= if (D[i,j] <= R_NDD) then 1 else 0;
+#1 if an FFC in city j gives same day delivery to city i, 0 if not
+param S{i in I, j in I}:= if (D[i,j] <= R_SDD) then 1 else 0;
 
-# number of cities needed in each tier, rounded up (1e-9 guards against 31.4999999)
-param NEED{t in TIERS} := ceil(SHARE[t] * card(MEMBERS[t]) - 1e-9);
+#Cities in tier t
+set MEMBERS{t in TIERS}:= {i in I: TIER[i] = t};
+#Number of cities needed in tier t, rounded up (1e-9 only guards against computer rounding)
+param NEED{t in TIERS}:= ceil(SHARE[t]*card(MEMBERS[t]) - 1e-9);
+#Rank of city i in its tier by demand potential: 1 + number of cities ahead of it
+#If two cities have the same demand potential, the one with the smaller number is ahead
+param RANK{t in TIERS, i in MEMBERS[t]}:= 1 + card({h in MEMBERS[t]: MP[h] > MP[i] or (MP[h] = MP[i] and h < i)});
+#Top cities of each tier, which must get same day delivery (the set U in the document)
+set MUST:= union{t in TIERS}{i in MEMBERS[t]: RANK[t,i] <= NEED[t]};
 
-# rank of a city inside its tier by demand potential (1 = highest)
-param RANK{t in TIERS, i in MEMBERS[t]} :=
-    1 + card({h in MEMBERS[t]: MP[h] > MP[i] or (MP[h] = MP[i] and h < i)});
+var x{I} binary; #1 if an FFC is opened in city j, 0 if not
 
-# cities that must get same day delivery
-set MUST := union{t in TIERS} {i in MEMBERS[t]: RANK[t,i] <= NEED[t]};
-
-var x{I} binary;                         # 1 if an FFC is located in city j
-
-minimize Num_FFC: sum{j in I} x[j];
-
-subject to Next_Day{i in I}:
-    sum{j in I} N[i,j] * x[j] >= 1;
-
-subject to Same_Day{i in MUST}:
-    sum{j in I} S[i,j] * x[j] >= 1;
+#Number of FFCs opened
+minimize Num_FFC: sum{j in I}x[j];
+subject to
+#Every city gets next day delivery from at least one FFC
+Next_Day{i in I}: sum{j in I}N[i,j]*x[j] >= 1;
+#Every top city gets same day delivery from at least one FFC
+Same_Day{i in MUST}: sum{j in I}S[i,j]*x[j] >= 1;

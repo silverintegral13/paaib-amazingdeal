@@ -1,4 +1,4 @@
-Gurobi 14.0.0:   mip:gap = 0
+Gurobi 13.0.3:   mip:gap = 0
 
 Case question 3(b): minimum number of FFCs
 solve_result = solved
@@ -13,25 +13,25 @@ Tier 1     42   32   32
 Tier 2     45   32   32
 
 Cities with next day delivery: 486 of 486
-Cities with same day delivery (any tier): 205
+Cities with same day delivery (any tier): 206
 Share of demand potential with same day delivery: 69.9%
 
 FFC locations
+  12  Kanpur, Uttar Pradesh                         Tier 1
   37  Guwahati, Assam                               Tier 1
-  44  Raipur, Chhattisgarh                          Tier 1
-  74  Cuttack, Odisha                               Tier 2
-  90  Jhansi, Uttar Pradesh                         Tier 2
+  43  Gwalior, Madhya Pradesh                       Tier 1
+  57  Bhubaneswar, Odisha                           Tier 2
+  89  Ambattur, Tamil Nadu                          Tier 2
   93  Belgaum, Karnataka                            Tier 2
  107  Bokaro, Jharkhand                             Tier 3
+ 118  Thrissur, Kerala                              Tier 3
  135  Bardhaman, West Bengal                        Tier 3
  155  Hapur, Uttar Pradesh                          Tier 3
  198  Yamunanagar, Haryana                          Tier 3
  223  Panvel, Maharashtra                           Tier 3
  233  Khammam, Andhra Pradesh                       Tier 3
- 241  Unnao, Uttar Pradesh                          Tier 3
- 248  Kanchipuram, Tamil Nadu                       Tier 3
  257  Jaunpur, Uttar Pradesh                        Tier 3
- 269  Erode, Tamil Nadu                             Tier 3
+ 264  Rajnandgaon, Chhattisgarh                     Tier 3
  279  Kishangarh, Rajasthan                         Tier 3
  283  Moga, Punjab                                  Tier 3
  321  Mandya, Karnataka                             Tier 3
@@ -40,7 +40,7 @@ FFC locations
  437  Wardha, Maharashtra                           Tier 3
  447  Kasganj, Uttar Pradesh                        Tier 3
  461  Khambhat, Gujarat                             Tier 3
- 481  Dhar, Madhya Pradesh                          Tier 3
+ 471  Nagda, Madhya Pradesh                         Tier 3
 
 Cities counted for the same day shares (chosen by the model)
    1  New Delhi, Delhi                              Metros
@@ -89,12 +89,12 @@ Cities counted for the same day shares (chosen by the model)
   56  Jalandhar, Punjab                             Tier 2
   57  Bhubaneswar, Odisha                           Tier 2
   58  Mira-Bhayandar, Maharashtra                   Tier 2
-  60  Salem, Tamil Nadu                             Tier 2
   62  Bhiwandi, Maharashtra                         Tier 2
   63  Saharanpur, Uttar Pradesh                     Tier 2
   64  Noida, Uttar Pradesh                          Tier 2
   68  Warangal, Andhra Pradesh                      Tier 2
   69  Amravati, Maharashtra                         Tier 2
+  70  Kochi, Kerala                                 Tier 2
   71  Jamshedpur, Jharkhand                         Tier 2
   72  Bhilai, Chhattisgarh                          Tier 2
   73  Ferozabad, Uttar Pradesh                      Tier 2

@@ -3,7 +3,10 @@ model                              solver    variables  constraints     FFCs    
 3(a) covering model                cplex           486          555       38      38.0000
 3(a) covering model                highs           486          555       38      38.0000
 3(a) assignment model              gurobi        28660        28660       38      38.0000
-3(b) model with s binary           gurobi          579          582       24      24.0000
-3(b) model with s binary           cplex           579          582       24      24.0000
-3(b) model with s binary           highs           579          582       24      24.0000
-3(b) model with s continuous       gurobi          579          582       24      24.0000
+3(a) second method, without U      gurobi          579         2445       38      35.4575
+3(a) second method, without U      cplex           579         2445       38      35.4575
+3(a) second method, without U      highs           579         2445       38      35.4575
+3(b) model with y binary           gurobi          579          582       24      24.0000
+3(b) model with y binary           cplex           579          582       24      24.0000
+3(b) model with y binary           highs           579          582       24      24.0000
+3(b) model with y continuous       gurobi          579          582       24      24.0000
